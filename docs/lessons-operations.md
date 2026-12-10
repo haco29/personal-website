@@ -1,0 +1,38 @@
+# Lessons Operations Guide
+
+`/lessons` shows the workshop slides to signed-in students only. Sign-in is Clerk, set to invite-only. The decks stay in the private `ai-driven` repo; the site reads them from GitHub on request and never stores them in this public repo.
+
+## How it works
+
+- `proxy.ts` runs Clerk on `/lessons/*` only. Everything there except the sign-in and sign-up pages needs a signed-in user.
+- `app/lessons/page.tsx` lists the lessons from `lib/lessons.ts`.
+- `app/lessons/decks/[...path]/route.ts` serves a lesson deck or a file under `assets/` from `presentations/` in the slides repo. Other files return 404.
+- Responses are `Cache-Control: private` so the CDN never caches them, and `X-Robots-Tag: noindex`. `robots.txt` also disallows `/lessons`.
+- GitHub responses are cached on the server for 5 minutes, so a merged deck change shows up within 5 minutes, with no redeploy.
+
+## One-time setup
+
+1. **Clerk app.** Create an application in the [Clerk Dashboard](https://dashboard.clerk.com). Turn on the sign-in methods you want (email code, Google).
+2. **Invite-only.** In Clerk, open the **Access mode** page and choose **Invite-only**. Without this, anyone can sign up.
+3. **GitHub token.** Create a fine-grained token with access to `haco29/ai-driven` only and **Contents: Read-only**.
+4. **Vercel env vars** (Production and Preview): `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`, `LESSONS_GITHUB_TOKEN`.
+5. **Production instance.** Clerk's production instance needs DNS records on `harelcoman.dev` (shown in the Clerk Dashboard → Domains). For Google sign-in in production, add your own Google OAuth client in Clerk.
+
+For local development, put the same three variables in `.env.local` and run `pnpm dev`.
+
+## Students
+
+- **Add:** Clerk → Users → Invitations → invite their email, with redirect URL `https://harelcoman.dev/lessons/sign-up`.
+- **Remove:** delete the user in Clerk. Their session ends and they can't sign up again without a new invitation.
+
+## Adding a lesson
+
+Add an entry to `lib/lessons.ts` with the deck's file name in `ai-driven/presentations/`. The deck must be on `main` (or `LESSONS_REF`).
+
+## Troubleshooting
+
+| Symptom                   | Fix                                                                                                              |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Every deck returns 404    | `LESSONS_GITHUB_TOKEN` is missing or expired, or lacks access to the repo. Check the function logs.              |
+| Deck loads without styles | An asset path the deck uses isn't under `assets/`, or its file type isn't in `contentTypes` in `lib/lessons.ts`. |
+| Strangers can sign up     | Access mode isn't Invite-only in Clerk.                                                                          |
