@@ -14,18 +14,24 @@ const navItems = [
 
 export function NavLinks() {
   return (
-    <nav className="order-last -mx-2 flex w-full flex-wrap items-center gap-0.5 sm:order-none sm:mx-0 sm:ml-auto sm:w-auto sm:flex-nowrap sm:gap-1">
+    // Phones: a row of its own under the logo, scrolling sideways if it doesn't fit.
+    <nav className="order-last -mx-2 flex w-[calc(100%+1rem)] items-center gap-0.5 overflow-x-auto whitespace-nowrap sm:order-none sm:mx-0 sm:ml-auto sm:w-auto sm:gap-1 sm:overflow-visible">
       {navItems.map((item) => (
         <Link key={item.href} href={item.href} className={linkClass}>
           {item.label}
         </Link>
       ))}
-      <Link
-        href="/contact"
-        className="ml-auto rounded-full bg-zinc-950 px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-zinc-800 focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none sm:ml-2 sm:px-4 dark:bg-zinc-50 dark:text-zinc-950 dark:hover:bg-zinc-200"
-      >
-        Contact
-      </Link>
     </nav>
+  );
+}
+
+export function ContactLink() {
+  return (
+    <Link
+      href="/contact"
+      className="rounded-full bg-zinc-950 px-3 py-1.5 text-sm font-medium whitespace-nowrap text-white transition-colors hover:bg-zinc-800 focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none sm:px-4 dark:bg-zinc-50 dark:text-zinc-950 dark:hover:bg-zinc-200"
+    >
+      Contact
+    </Link>
   );
 }

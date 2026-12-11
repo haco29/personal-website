@@ -7,7 +7,7 @@ export function NavUser() {
   const { isSignedIn } = useAuth();
 
   return isSignedIn ? (
-    <div className="flex items-center sm:ml-2">
+    <div className="flex items-center">
       <UserButton />
     </div>
   ) : null;
