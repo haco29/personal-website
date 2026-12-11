@@ -4,7 +4,7 @@
 
 ## How it works
 
-- Clerk loads on the whole site (`ClerkProvider` in `app/layout.tsx`, `proxy.ts` on every route) so the header can show a signed-in student their avatar. The header's **Lessons** tab shows only to signed-in students; invitation links lead to sign-in. Public pages stay static: the avatar is checked in the browser.
+- Clerk loads on the whole site (`ClerkProvider` in `app/layout.tsx`, `proxy.ts` on every route) so the header can show a signed-in student their avatar. The header's **Lessons** tab shows to everyone; signed out, it leads to sign-in. Public pages stay static: the avatar is checked in the browser.
 - The lessons page and the deck route each check sign-in themselves.
 - `app/lessons/page.tsx` lists the lessons from `lib/lessons.ts`.
 - `app/lessons/decks/[...path]/route.ts` serves a lesson deck or a file under `assets/` from `presentations/` in the slides repo. Other files return 404.

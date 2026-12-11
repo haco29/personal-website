@@ -23,19 +23,18 @@ describe("Nav", () => {
     expect(nav.getByRole("link", { name: "Workshop" })).toHaveAttribute("href", "/workshop");
     expect(nav.getByRole("link", { name: "Writing" })).toHaveAttribute("href", "/writing");
     expect(nav.getByRole("link", { name: "About" })).toHaveAttribute("href", "/about");
+    expect(nav.getByRole("link", { name: "Lessons" })).toHaveAttribute("href", "/lessons");
     expect(nav.getByRole("link", { name: "Contact" })).toHaveAttribute("href", "/contact");
     expect(nav.queryByRole("link", { name: "Life" })).not.toBeInTheDocument();
   });
 
-  it("shows Lessons and the account menu only to a signed-in user", () => {
+  it("shows the account menu only to a signed-in user", () => {
     const { unmount } = render(<Nav />);
-    expect(screen.queryByRole("link", { name: "Lessons" })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Open user menu" })).not.toBeInTheDocument();
     unmount();
 
     authState.isSignedIn = true;
     render(<Nav />);
-    expect(screen.getByRole("link", { name: "Lessons" })).toHaveAttribute("href", "/lessons");
     expect(screen.getByRole("button", { name: "Open user menu" })).toBeInTheDocument();
   });
 });
