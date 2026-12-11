@@ -19,13 +19,17 @@ export type SkillGroup = {
 
 export const profile = {
   name: "Harel Coman",
-  title: "Staff Engineer & AI Lead",
+  // Matches the LinkedIn headline.
+  title: "Independent AI-for-Developers Consultant & Lecturer",
+  headline: "I help engineering teams build software with AI agents, and do it well.",
+  role: "Staff Engineer & AI Lead at Verbit",
   location: "Tel Aviv District, Israel",
   yearsExperience: "10+ years",
   tagline:
-    "Staff-level front-end leader who still ships hands-on — building scalable UI infrastructure, raising quality bars (performance/a11y), and scaling developer leverage with an AI-first approach.",
+    "Workshops, talks and consulting for R&D teams on AI coding tools, agents, and rolling out AI safely.",
   bio: [
     "I’m a Staff Engineer & AI Lead at Verbit.ai, with over 10 years of experience building and scaling modern web and mobile applications.",
+    "Separately, I run my own practice, AIDD, teaching developers and engineering teams to build with AI: workshops, talks and consulting.",
     "I lead UI infrastructure, architecture, and front-end strategy across multiple products — focusing on performance, accessibility, CI/CD automation, and an AI-first approach to development.",
     "I’m passionate about mentoring engineers, improving developer experience, and driving cross-team alignment between product, design, and architecture.",
   ],
