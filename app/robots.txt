@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /lessons
 
 Sitemap: https://harelcoman.dev/sitemap.xml
 
