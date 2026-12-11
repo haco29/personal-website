@@ -3,7 +3,7 @@
 ## Status
 
 ### Phase 1: Lead capture
-- [ ] Task 1: Validate a contact submission
+- [x] Task 1: Validate a contact submission
 - [ ] Task 2: Contact API route that emails a lead via Resend
 - [ ] Task 3: Contact form with UTM capture
 - [ ] Task 4: /contact page with booking link
