@@ -62,7 +62,7 @@
 ### Task 5: Nav and footer for the services site
 
 - Acceptance: nav shows Home, Workshop, Writing, About and a Contact link styled as a button; Lessons only when signed in; Life not in the nav but in the footer
-- Acceptance: on `/workshop` the header shows only the logo: no links, no Contact button, no user button
+- Acceptance: ~~on `/workshop` the header shows only the logo: no links, no Contact button, no user button~~ dropped after the PR opened; `/workshop` keeps the normal nav (see spec)
 - Verify: `pnpm vitest run tests/unit/Nav.test.tsx`
 - Files: `app/components/Nav.tsx`, `app/components/NavLinks.tsx`, `app/components/NavUser.tsx`, `app/components/Footer.tsx`, `tests/unit/Nav.test.tsx`
 - Grounded: `NavUser.tsx` reads `useAuth` in a client component so pages stay static; the new client `NavLinks` does the same with `useAuth` and `usePathname`, and `NavUser` also returns null on `/workshop`. `tests/unit/Nav.test.tsx:21,23` assert Life and Lessons in the nav and are rewritten; it gains a `next/navigation` mock. Footer and ChatWidget stay on `/workshop` (spec asks only for a slim header).

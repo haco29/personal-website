@@ -2,7 +2,6 @@ import Link from "next/link";
 
 import { Logo } from "./Logo";
 import { Container } from "./Container";
-import { HideOnLanding } from "./HideOnLanding";
 import { NavLinks } from "./NavLinks";
 import { NavUser } from "./NavUser";
 
@@ -18,10 +17,8 @@ export function Nav() {
           >
             <Logo />
           </Link>
-          <HideOnLanding>
-            <NavLinks />
-            <NavUser />
-          </HideOnLanding>
+          <NavLinks />
+          <NavUser />
         </div>
       </Container>
     </header>

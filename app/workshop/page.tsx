@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
 };
 
-// The page ads point to: one offer, one action. The header shows only the logo here.
+// The page ads point to: one offer, one action.
 export default function WorkshopPage() {
   return (
     <div className="font-sans">

@@ -1,15 +1,11 @@
 import { render, screen, within } from "@testing-library/react";
 import { vi } from "vitest";
 
-const { authState, routeState } = vi.hoisted(() => ({
-  authState: { isSignedIn: false },
-  routeState: { pathname: "/" },
-}));
+const { authState } = vi.hoisted(() => ({ authState: { isSignedIn: false } }));
 vi.mock("@clerk/nextjs", () => ({
   useAuth: () => authState,
   UserButton: () => <button type="button">Open user menu</button>,
 }));
-vi.mock("next/navigation", () => ({ usePathname: () => routeState.pathname }));
 
 import { Footer } from "../../app/components/Footer";
 import { Nav } from "../../app/components/Nav";
@@ -17,7 +13,6 @@ import { Nav } from "../../app/components/Nav";
 describe("Nav", () => {
   beforeEach(() => {
     authState.isSignedIn = false;
-    routeState.pathname = "/";
   });
 
   it("leads visitors to the services pages and to contact", () => {
@@ -42,17 +37,6 @@ describe("Nav", () => {
     render(<Nav />);
     expect(screen.getByRole("link", { name: "Lessons" })).toHaveAttribute("href", "/lessons");
     expect(screen.getByRole("button", { name: "Open user menu" })).toBeInTheDocument();
-  });
-
-  it("shows only the logo on the workshop landing page", () => {
-    authState.isSignedIn = true;
-    routeState.pathname = "/workshop";
-
-    render(<Nav />);
-
-    expect(screen.getByRole("link", { name: "harelcoman" })).toHaveAttribute("href", "/");
-    expect(screen.queryByRole("navigation")).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Open user menu" })).not.toBeInTheDocument();
   });
 });
 
