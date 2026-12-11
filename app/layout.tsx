@@ -70,11 +70,7 @@ export default function RootLayout({
       "Frontend architecture",
       "Accessibility",
     ],
-    sameAs: [
-      "https://github.com/haco29",
-      "https://www.linkedin.com/in/harel-coman-16703289/",
-      "https://dev.to/haco29/series/34035",
-    ],
+    sameAs: [profile.github, "https://www.linkedin.com/in/harel-coman-16703289/", profile.devto],
   };
 
   const websiteJsonLd = {

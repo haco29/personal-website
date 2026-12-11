@@ -1,4 +1,4 @@
-// Class strings shared by the services pages, so a style changes in one place.
+// Shared class strings, so a style changes in one place.
 
 export const card =
   "rounded-3xl border border-black/10 bg-white p-6 shadow-sm shadow-black/5 dark:border-white/15 dark:bg-black dark:shadow-none";

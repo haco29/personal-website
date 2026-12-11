@@ -3,7 +3,7 @@
 import { track } from "@vercel/analytics";
 import { useId, useState, type FormEvent } from "react";
 
-import { HONEYPOT_FIELD } from "../../lib/contact-fields";
+import { FIELD_MAX, HONEYPOT_FIELD } from "../../lib/contact-fields";
 import { readUtm } from "../../lib/utm";
 import { email } from "../../content/contact";
 import { primaryButton } from "./styles";
@@ -70,7 +70,7 @@ export function ContactForm() {
             name="name"
             aria-invalid={invalid.includes("name") || undefined}
             required
-            maxLength={100}
+            maxLength={FIELD_MAX.name}
             autoComplete="name"
             className={inputClass}
           />
@@ -85,7 +85,7 @@ export function ContactForm() {
             aria-invalid={invalid.includes("email") || undefined}
             type="email"
             required
-            maxLength={254}
+            maxLength={FIELD_MAX.email}
             autoComplete="email"
             className={inputClass}
           />
@@ -99,7 +99,7 @@ export function ContactForm() {
           id={`${id}-company`}
           name="company"
           aria-invalid={invalid.includes("company") || undefined}
-          maxLength={100}
+          maxLength={FIELD_MAX.company}
           autoComplete="organization"
           className={inputClass}
         />
@@ -113,7 +113,7 @@ export function ContactForm() {
           name="message"
           aria-invalid={invalid.includes("message") || undefined}
           required
-          maxLength={5000}
+          maxLength={FIELD_MAX.message}
           rows={5}
           placeholder="Your team, what you need, and when."
           className={inputClass}

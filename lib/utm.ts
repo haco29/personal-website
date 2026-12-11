@@ -1,4 +1,15 @@
-import { UTM_KEYS, UTM_MAX_LENGTH, type Utm } from "./contact-fields";
+export const UTM_MAX_LENGTH = 200;
+
+export const UTM_KEYS = [
+  "utm_source",
+  "utm_medium",
+  "utm_campaign",
+  "utm_term",
+  "utm_content",
+] as const;
+
+export type UtmKey = (typeof UTM_KEYS)[number];
+export type Utm = Partial<Record<UtmKey, string>>;
 
 // Keeps the UTM parameters of the page a visitor landed on, so a lead who
 // arrives from an ad and then browses to the form still carries them.

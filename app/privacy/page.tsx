@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 
 import { Container } from "../components/Container";
+import { textLink } from "../components/styles";
+import { profile } from "../../content/profile";
 
 export const metadata: Metadata = {
   title: "Privacy",
@@ -29,11 +31,8 @@ export default function PrivacyPage() {
             </p>
             <p>
               To delete your account, email me at{" "}
-              <a
-                href="mailto:haco29@gmail.com"
-                className="font-medium text-zinc-950 underline underline-offset-4 dark:text-zinc-50"
-              >
-                haco29@gmail.com
+              <a href={`mailto:${profile.email}`} className={textLink}>
+                {profile.email}
               </a>
               .
             </p>

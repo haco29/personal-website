@@ -1,7 +1,8 @@
 // Checks a contact form submission. The endpoint is public, so every field is
 // bounded, and nothing that reaches an email header may contain a line break.
 
-import { HONEYPOT_FIELD, UTM_KEYS, UTM_MAX_LENGTH, type Utm } from "./contact-fields";
+import { FIELD_MAX, HONEYPOT_FIELD } from "./contact-fields";
+import { UTM_KEYS, UTM_MAX_LENGTH, type Utm } from "./utm";
 
 export type Lead = {
   name: string;
@@ -21,7 +22,7 @@ const LINE_BREAK = /[\r\n]/;
 const EMAIL = /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/;
 
 /** The trimmed value, "" when optional and empty, or null when invalid. */
-function text(value: unknown, max: number, { singleLine = true, required = true } = {}) {
+function field(value: unknown, max: number, { singleLine = true, required = true } = {}) {
   if (value === undefined || value === null) value = "";
   if (typeof value !== "string") return null;
 
@@ -43,13 +44,13 @@ export function parseContact(input: unknown): ParseResult {
   }
 
   const fields = {
-    name: text(body.name, 100),
-    email: text(body.email, 254),
-    company: text(body.company, 100, { required: false }),
-    message: text(body.message, 5000, { singleLine: false }),
+    name: field(body.name, FIELD_MAX.name),
+    email: field(body.email, FIELD_MAX.email),
+    company: field(body.company, FIELD_MAX.company, { required: false }),
+    message: field(body.message, FIELD_MAX.message, { singleLine: false }),
   };
   const utmValues = UTM_KEYS.map(
-    (key) => [key, text(body[key], UTM_MAX_LENGTH, { required: false })] as const,
+    (key) => [key, field(body[key], UTM_MAX_LENGTH, { required: false })] as const,
   );
 
   const errors = [
