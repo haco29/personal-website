@@ -8,6 +8,7 @@ import { Nav } from "./components/Nav";
 import { Footer } from "./components/Footer";
 import { ChatWidget } from "./components/ChatWidget";
 import { UtmCapture } from "./components/UtmCapture";
+import { profile } from "../content/profile";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -19,18 +20,19 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const siteDescription =
+  "Harel Coman, independent AI-for-developers consultant and lecturer. Workshops, talks and consulting for engineering teams on AI coding tools, agents, and rolling out AI safely.";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://harelcoman.dev"),
   title: {
     default: "harelcoman",
     template: "%s · harelcoman",
   },
-  description:
-    "Harel Coman — Staff Engineer & AI Lead. Frontend architecture, UI infrastructure, performance, accessibility, and AI-driven developer experience.",
+  description: siteDescription,
   openGraph: {
     title: "harelcoman",
-    description:
-      "Harel Coman — Staff Engineer & AI Lead. Frontend architecture, UI infrastructure, performance, accessibility, and AI-driven developer experience.",
+    description: siteDescription,
     url: "/",
     siteName: "harelcoman",
     type: "website",
@@ -46,8 +48,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary",
     title: "harelcoman",
-    description:
-      "Harel Coman — Staff Engineer & AI Lead. Frontend architecture, UI infrastructure, performance, accessibility, and AI-driven developer experience.",
+    description: siteDescription,
     images: ["/twitter-image"],
   },
 };
@@ -63,6 +64,15 @@ export default function RootLayout({
     name: "Harel Coman",
     url: "https://harelcoman.dev/",
     image: "https://harelcoman.dev/opengraph-image",
+    jobTitle: profile.title,
+    knowsAbout: [
+      "AI-driven development",
+      "AI coding agents",
+      "Code review",
+      "Developer experience",
+      "Frontend architecture",
+      "Accessibility",
+    ],
     sameAs: [
       "https://github.com/haco29",
       "https://www.linkedin.com/in/harel-coman-16703289/",
