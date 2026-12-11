@@ -1,7 +1,5 @@
 import Link from "next/link";
 
-import { LessonsLink } from "./LessonsLink";
-
 const linkClass =
   "rounded-full px-2 py-2 text-sm font-medium text-zinc-600 transition-colors hover:text-zinc-950 focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none sm:px-3 dark:text-zinc-300 dark:hover:text-zinc-50";
 
@@ -10,6 +8,8 @@ const navItems = [
   { href: "/workshop", label: "Workshop" },
   { href: "/writing", label: "Writing" },
   { href: "/about", label: "About" },
+  // Signed-out students land on sign-in, which is how they get in.
+  { href: "/lessons", label: "Lessons" },
 ] as const;
 
 export function NavLinks() {
@@ -20,7 +20,6 @@ export function NavLinks() {
           {item.label}
         </Link>
       ))}
-      <LessonsLink className={linkClass} />
       <Link
         href="/contact"
         className="ml-auto rounded-full bg-zinc-950 px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-zinc-800 focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none sm:ml-2 sm:px-4 dark:bg-zinc-50 dark:text-zinc-950 dark:hover:bg-zinc-200"
