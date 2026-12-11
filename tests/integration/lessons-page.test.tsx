@@ -1,9 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { vi } from "vitest";
 
-vi.mock("@clerk/nextjs", () => ({
-  UserButton: () => <button type="button">Account</button>,
-}));
 vi.mock("@clerk/nextjs/server", () => ({
   auth: { protect: vi.fn().mockResolvedValue({ userId: "user_1" }) },
 }));

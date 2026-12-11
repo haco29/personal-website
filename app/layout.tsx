@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
+import { ClerkProvider } from "@clerk/nextjs";
 import "./globals.css";
 import { Nav } from "./components/Nav";
 import { Footer } from "./components/Footer";
@@ -86,12 +87,19 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify([websiteJsonLd, personJsonLd]) }}
         />
-        <div className="min-h-screen bg-zinc-50 text-zinc-950 dark:bg-black dark:text-zinc-50">
-          <Nav />
-          <main className="pb-16">{children}</main>
-          <Footer />
-          <ChatWidget />
-        </div>
+        <ClerkProvider
+          signInUrl="/lessons/sign-in"
+          signUpUrl="/lessons/sign-up"
+          signInFallbackRedirectUrl="/lessons"
+          signUpFallbackRedirectUrl="/lessons"
+        >
+          <div className="min-h-screen bg-zinc-50 text-zinc-950 dark:bg-black dark:text-zinc-50">
+            <Nav />
+            <main className="pb-16">{children}</main>
+            <Footer />
+            <ChatWidget />
+          </div>
+        </ClerkProvider>
         <SpeedInsights />
         <Analytics />
       </body>

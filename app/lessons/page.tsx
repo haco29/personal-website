@@ -1,4 +1,3 @@
-import { UserButton } from "@clerk/nextjs";
 import { auth } from "@clerk/nextjs/server";
 
 import { Container } from "../components/Container";
@@ -11,19 +10,16 @@ export default async function LessonsPage() {
     <div className="font-sans">
       <Container>
         <div className="py-14 sm:py-20">
-          <div className="flex items-start justify-between gap-6">
-            <div>
-              <p className="text-sm font-medium tracking-wide text-zinc-500 dark:text-zinc-400">
-                AI-Driven Development workshop
-              </p>
-              <h1 className="mt-2 text-4xl font-semibold tracking-tight text-zinc-950 sm:text-5xl dark:text-zinc-50">
-                Lessons
-              </h1>
-              <p className="mt-4 max-w-2xl text-base leading-7 text-zinc-600 dark:text-zinc-400">
-                The slides from each lesson. Please keep them to yourself.
-              </p>
-            </div>
-            <UserButton />
+          <div>
+            <p className="text-sm font-medium tracking-wide text-zinc-500 dark:text-zinc-400">
+              AI-Driven Development workshop
+            </p>
+            <h1 className="mt-2 text-4xl font-semibold tracking-tight text-zinc-950 sm:text-5xl dark:text-zinc-50">
+              Lessons
+            </h1>
+            <p className="mt-4 max-w-2xl text-base leading-7 text-zinc-600 dark:text-zinc-400">
+              The slides from each lesson. Please keep them to yourself.
+            </p>
           </div>
 
           <ol className="mt-10 grid gap-4">
