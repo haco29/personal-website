@@ -9,7 +9,7 @@ import { Section } from "./components/Section";
 import { WorkshopTopics } from "./components/WorkshopTopics";
 import { card, primaryButton, secondaryButton, textLink } from "./components/styles";
 import { profile } from "../content/profile";
-import { pricingNote, services } from "../content/services";
+import { services } from "../content/services";
 import harel from "./harel.jpeg";
 
 export const metadata: Metadata = {
@@ -81,7 +81,6 @@ export default function Home() {
               </li>
             ))}
           </ul>
-          <p className="mt-4 text-sm text-zinc-600 dark:text-zinc-400">{pricingNote}</p>
         </Section>
 
         <Section title="What the workshop covers" eyebrow="AI-Driven Development workshop">

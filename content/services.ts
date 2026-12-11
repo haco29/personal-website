@@ -31,8 +31,6 @@ export const services: readonly Service[] = [
   },
 ];
 
-export const pricingNote = "Pricing depends on the format, so we’ll work it out on a call.";
-
 export type Venue = {
   name: string;
   note: string;

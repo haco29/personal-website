@@ -4,7 +4,7 @@ import { BookingLink } from "../components/BookingLink";
 import { ContactForm } from "../components/ContactForm";
 import { Container } from "../components/Container";
 import { card, textLink } from "../components/styles";
-import { bookingUrl, pricingNote } from "../../content/services";
+import { bookingUrl } from "../../content/services";
 import { profile } from "../../content/profile";
 
 const description =
@@ -26,7 +26,7 @@ export default function ContactPage() {
           </h1>
           <p className="mt-5 text-lg leading-8 text-zinc-600 dark:text-zinc-400">
             Tell me about your team and what you&apos;re looking for: a workshop, a talk, or help
-            rolling out AI in your engineering process. {pricingNote}
+            rolling out AI in your engineering process.
           </p>
 
           <div className={`mt-10 sm:p-8 ${card}`}>

@@ -7,7 +7,6 @@ import { Proof } from "../components/Proof";
 import { Section } from "../components/Section";
 import { WorkshopTopics } from "../components/WorkshopTopics";
 import { card, primaryButton } from "../components/styles";
-import { pricingNote } from "../../content/services";
 
 const description =
   "A hands-on AI-Driven Development workshop for engineering teams: work with AI agents in a structured, reviewable way instead of vibe coding.";
@@ -39,7 +38,7 @@ export default function WorkshopPage() {
             <p className="mt-5 text-lg leading-8 text-zinc-600 dark:text-zinc-400">
               A hands-on workshop that teaches your developers to work with AI agents in a
               structured, reviewable way, instead of vibe coding. Format and length are tailored to
-              your team. {pricingNote}
+              your team.
             </p>
             <a href="#contact" className={`mt-8 ${primaryButton}`}>
               Talk to me about your team

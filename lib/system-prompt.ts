@@ -50,7 +50,7 @@ export function buildSystemPrompt(): string {
     sections.push(`- ${service.name}: ${service.description}`);
   });
   sections.push(
-    "Pricing depends on the format and is agreed on a call; there are no public prices.",
+    "If asked about prices, don't quote any; suggest getting in touch through the contact page.",
   );
   sections.push("Taught and spoke at:");
   venues.forEach((venue) => {

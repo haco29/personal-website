@@ -53,7 +53,7 @@ describe("Home page (integration)", () => {
     ]) {
       expect(services.getByRole("heading", { name })).toBeVisible();
     }
-    expect(screen.getByText(/work it out on a call/i)).toBeVisible();
+    expect(screen.queryByText(/pric/i)).not.toBeInTheDocument();
   });
 
   it("introduces Harel's day job and links to the full story", () => {

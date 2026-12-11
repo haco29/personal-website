@@ -23,7 +23,7 @@ describe("Workshop page (integration)", () => {
   it("shows no prices and no links to the gated decks", () => {
     const { container } = render(<WorkshopPage />);
 
-    expect(container).not.toHaveTextContent(/[₪$€]\s?\d/);
+    expect(container).not.toHaveTextContent(/[₪$€]\s?\d|pric/i);
     for (const link of screen.getAllByRole("link")) {
       expect(link.getAttribute("href")).not.toMatch(/^\/lessons/);
     }
