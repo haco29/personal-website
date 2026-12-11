@@ -21,16 +21,8 @@ export function Proof({
                 “{t.quote}”
               </blockquote>
               <figcaption className="mt-4 text-sm text-zinc-600 dark:text-zinc-400">
-                <span className="font-medium text-zinc-950 dark:text-zinc-50">
-                  {t.href ? (
-                    <a href={t.href} className="underline underline-offset-4">
-                      {t.name}
-                    </a>
-                  ) : (
-                    t.name
-                  )}
-                </span>
-                , {t.role}
+                <span className="font-medium text-zinc-950 dark:text-zinc-50">{t.name}</span>,{" "}
+                {t.role}
               </figcaption>
             </figure>
           ))}

@@ -4,7 +4,6 @@ export type Testimonial = {
   quote: string;
   name: string;
   role: string;
-  href?: string;
 };
 
 export const testimonials: readonly Testimonial[] = [
