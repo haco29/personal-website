@@ -16,8 +16,9 @@
 1. **Clerk app.** Create an application in the [Clerk Dashboard](https://dashboard.clerk.com). Turn on the sign-in methods you want (email code, Google).
 2. **Invite-only.** In Clerk, open the **Access mode** page and choose **Invite-only**. Without this, anyone can sign up.
 3. **GitHub token.** Create a fine-grained token with access to `haco29/ai-driven` only and **Contents: Read-only**.
-4. **Vercel env vars** (Production and Preview): `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`, `LESSONS_GITHUB_TOKEN`.
-5. **Production instance.** Clerk's production instance needs DNS records on `harelcoman.dev` (shown in the Clerk Dashboard → Domains). For Google sign-in in production, add your own Google OAuth client in Clerk.
+4. **Vercel env vars.** Production uses the **production** Clerk keys (`pk_live_…`); Preview uses the **development** keys, because a production instance only works on `harelcoman.dev`. Both need `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY` and `LESSONS_GITHUB_TOKEN`.
+5. **Production instance.** Cloned from development, so sign-in methods and Invite-only carry over. Its DNS records (`clerk`, `accounts`, `clkmail`, two `_domainkey` CNAMEs, `_dmarc` TXT) are at Namecheap, where `harelcoman.dev` DNS lives. Clerk → **Paths** points sign-in and sign-up at `/lessons/sign-in` and `/lessons/sign-up`, so invitation links open the site.
+6. **Google sign-in in production.** Google Cloud project `harelcoman-lessons` (haco29) has the OAuth client "Clerk production", with redirect URI `https://clerk.harelcoman.dev/v1/oauth_callback`. The app is published (not Testing), which needed the `/privacy` page.
 
 For local development, put the same three variables in `.env.local` and run `pnpm dev`.
 
