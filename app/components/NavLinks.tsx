@@ -27,7 +27,7 @@ export function NavLinks() {
   if (isLandingPage(pathname)) return null;
 
   return (
-    <nav className="order-last -mx-2 flex w-full items-center gap-0.5 sm:order-none sm:mx-0 sm:ml-auto sm:w-auto sm:gap-1">
+    <nav className="order-last -mx-2 flex w-full flex-wrap items-center gap-0.5 sm:order-none sm:mx-0 sm:ml-auto sm:w-auto sm:flex-nowrap sm:gap-1">
       {navItems.map((item) => (
         <Link key={item.href} href={item.href} className={linkClass}>
           {item.label}
