@@ -86,6 +86,30 @@ describe("contact route (integration)", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
+  it("stops reading a body with no declared size once it passes 16 KB", async () => {
+    const chunk = new TextEncoder().encode("a".repeat(8 * 1024));
+    let pulled = 0;
+    const stream = new ReadableStream<Uint8Array>({
+      pull(controller) {
+        pulled += 1;
+        controller.enqueue(chunk);
+      },
+    });
+
+    const response = await POST(
+      new Request("http://localhost/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: stream,
+        duplex: "half",
+      } as RequestInit),
+    );
+
+    expect(response.status).toBe(400);
+    expect(pulled).toBeLessThan(10);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
   it("returns 502 without calling Resend when the key is missing", async () => {
     vi.stubEnv("RESEND_API_KEY", "");
 

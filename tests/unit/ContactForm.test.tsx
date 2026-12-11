@@ -5,8 +5,8 @@ import { vi } from "vitest";
 const { trackMock } = vi.hoisted(() => ({ trackMock: vi.fn() }));
 vi.mock("@vercel/analytics", () => ({ track: trackMock }));
 
+import { captureUtm } from "../../lib/utm";
 import { ContactForm } from "../../app/components/ContactForm";
-import { UtmCapture } from "../../app/components/UtmCapture";
 
 async function fillAndSubmit() {
   const user = userEvent.setup();
@@ -54,7 +54,7 @@ describe("ContactForm", () => {
 
   it("sends the UTM parameters of the page the visitor landed on", async () => {
     window.history.pushState({}, "", "/?utm_source=linkedin&utm_campaign=workshop");
-    render(<UtmCapture />);
+    captureUtm(window.location.search);
     window.history.pushState({}, "", "/contact");
     render(<ContactForm />);
 
@@ -77,7 +77,7 @@ describe("ContactForm", () => {
 
   it("keeps long tracking values from blocking the lead", async () => {
     window.history.pushState({}, "", `/?utm_content=${"a".repeat(300)}`);
-    render(<UtmCapture />);
+    captureUtm(window.location.search);
     render(<ContactForm />);
 
     await fillAndSubmit();
@@ -96,6 +96,21 @@ describe("ContactForm", () => {
     );
     expect(screen.getByLabelText("Email")).toHaveAttribute("aria-invalid", "true");
     expect(trackMock).not.toHaveBeenCalled();
+  });
+
+  it("clears the highlighted fields when the visitor tries again", async () => {
+    fetchMock
+      .mockResolvedValueOnce(Response.json({ ok: false, errors: ["email"] }, { status: 400 }))
+      .mockResolvedValueOnce(Response.json({ ok: false }, { status: 502 }));
+    render(<ContactForm />);
+
+    await fillAndSubmit();
+    expect(await screen.findByLabelText("Email")).toHaveAttribute("aria-invalid", "true");
+
+    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+
+    expect(await screen.findByText(/didn.t go through/)).toBeVisible();
+    expect(screen.getByLabelText("Email")).not.toHaveAttribute("aria-invalid");
   });
 
   it("offers the email address when sending fails", async () => {

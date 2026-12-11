@@ -25,7 +25,7 @@ For local development, put `RESEND_API_KEY` in `.env.local` and run `pnpm dev`.
 
 | Symptom                                    | Fix                                                                                               |
 | ------------------------------------------ | ------------------------------------------------------------------------------------------------- |
-| Form says "couldn't send"                  | Check the function logs. `RESEND_API_KEY is not set`: add it in Vercel. A status code: see below. |
+| Form says "Sorry, that didn't go through"  | Check the function logs. `RESEND_API_KEY is not set`: add it in Vercel. A status code: see below. |
 | Log says Resend returned 401 or 403        | The key is wrong or revoked, or the sender domain isn't verified.                                 |
 | No email arrives, but the form says thanks | Look in spam. With the test sender, mail only reaches the Resend account's own address.           |
 | Lots of spam leads                         | Add rate limiting (for example Vercel KV or Upstash) or Cloudflare Turnstile to the route.        |

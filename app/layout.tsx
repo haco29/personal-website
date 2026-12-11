@@ -7,7 +7,6 @@ import "./globals.css";
 import { Nav } from "./components/Nav";
 import { Footer } from "./components/Footer";
 import { ChatWidget } from "./components/ChatWidget";
-import { UtmCapture } from "./components/UtmCapture";
 import { profile } from "../content/profile";
 
 const geistSans = Geist({
@@ -102,7 +101,6 @@ export default function RootLayout({
             <main className="pb-16">{children}</main>
             <Footer />
             <ChatWidget />
-            <UtmCapture />
           </div>
         </ClerkProvider>
         <SpeedInsights />

@@ -10,7 +10,10 @@ import { primaryButton } from "./styles";
 
 type Status = "idle" | "sending" | "sent" | "invalid" | "error";
 
-const FIELD_NAMES: Record<string, string> = {
+type Field = keyof typeof FIELD_MAX;
+
+// Every field needs a label here, or the typecheck fails.
+const FIELD_NAMES: Record<Field, string> = {
   name: "name",
   email: "email address",
   company: "company",
@@ -24,13 +27,14 @@ const labelClass = "block text-sm font-medium text-zinc-700 dark:text-zinc-300";
 export function ContactForm() {
   const id = useId();
   const [status, setStatus] = useState<Status>("idle");
-  const [invalid, setInvalid] = useState<string[]>([]);
+  const [invalid, setInvalid] = useState<Field[]>([]);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     const fields = Object.fromEntries(new FormData(form));
 
+    setInvalid([]);
     setStatus("sending");
     try {
       const response = await fetch("/api/contact", {
@@ -40,7 +44,7 @@ export function ContactForm() {
       });
       if (response.status === 400) {
         const { errors = [] } = (await response.json()) as { errors?: string[] };
-        const fields = errors.filter((field) => field in FIELD_NAMES);
+        const fields = errors.filter((field): field is Field => field in FIELD_NAMES);
         if (fields.length > 0) {
           setInvalid(fields);
           setStatus("invalid");
@@ -49,7 +53,6 @@ export function ContactForm() {
       }
       if (!response.ok) throw new Error(`Status ${response.status}`);
 
-      setInvalid([]);
       setStatus("sent");
       form.reset();
       track("lead_submitted", { page: window.location.pathname });

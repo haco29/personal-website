@@ -26,8 +26,9 @@ export default function PrivacyPage() {
             </p>
             <p>
               If you use the contact form, your name, email, company and message are sent to my
-              email through Resend, an email service, so I can reply. The site itself doesn&apos;t
-              store them, and I don&apos;t sell or share them.
+              email through Resend, an email service, so I can reply. If you came from a campaign
+              link, its UTM tags (which ad or post sent you) are sent too. The site itself
+              doesn&apos;t store them, and I don&apos;t sell or share them.
             </p>
             <p>
               To delete your account, email me at{" "}

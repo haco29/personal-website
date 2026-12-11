@@ -12,18 +12,37 @@ function json(body: unknown, status: number) {
   return Response.json(body, { status });
 }
 
+/** The body as text, or null as soon as it passes `max` bytes. */
+async function readBody(req: Request, max: number): Promise<string | null> {
+  if (!req.body) return "";
+  const reader = req.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > max) {
+      await reader.cancel();
+      return null;
+    }
+    chunks.push(value);
+  }
+  return Buffer.concat(chunks).toString("utf8");
+}
+
 export async function POST(req: Request) {
   // JSON only: a cross-site HTML form can't send it without a CORS preflight.
   if (!req.headers.get("content-type")?.startsWith("application/json")) {
     return json({ ok: false }, 415);
   }
 
-  // Reject by the declared size before reading; check the real size after.
+  // Reject by the declared size before reading, and stop reading once the real size passes it.
   if (Number(req.headers.get("content-length")) > MAX_BODY_BYTES) {
     return json({ ok: false }, 400);
   }
-  const raw = await req.text();
-  if (raw.length > MAX_BODY_BYTES) {
+  const raw = await readBody(req, MAX_BODY_BYTES);
+  if (raw === null) {
     return json({ ok: false }, 400);
   }
 
