@@ -4,7 +4,7 @@ import { Container } from "../components/Container";
 
 export const metadata: Metadata = {
   title: "Privacy",
-  description: "What harelcoman.dev keeps when you sign in to the lessons.",
+  description: "What harelcoman.dev keeps when you sign in to the lessons or use the contact form.",
 };
 
 export default function PrivacyPage() {
@@ -21,6 +21,11 @@ export default function PrivacyPage() {
               Clerk keeps your name and email address, and your Google profile picture if you sign
               in with Google. I use them only to give you access to the lessons. I don&apos;t sell
               or share them.
+            </p>
+            <p>
+              If you use the contact form, your name, email, company and message are sent to my
+              email through Resend, an email service, so I can reply. The site itself doesn&apos;t
+              store them, and I don&apos;t sell or share them.
             </p>
             <p>
               To delete your account, email me at{" "}

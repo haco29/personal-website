@@ -20,7 +20,7 @@
 
 ### Phase 3: Supporting pages and metadata
 
-- [ ] Task 9: Teaching section on /about, privacy note, writing links
+- [x] Task 9: Teaching section on /about, privacy note, writing links
 - [ ] Task 10: Metadata, JSON-LD, sitemap and chatbot content
 - [ ] Checkpoint: every success criterion in spec.md maps to code and a test or a browser check; JSON-LD checked in the rendered HTML; `pnpm check` passes; desktop and 375px checked in a browser
 

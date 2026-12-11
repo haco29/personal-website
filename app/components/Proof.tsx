@@ -1,9 +1,6 @@
 import { profile } from "../../content/profile";
-import { venues } from "../../content/services";
 import { testimonials as allTestimonials, type Testimonial } from "../../content/testimonials";
-
-const cardClass =
-  "rounded-3xl border border-black/10 bg-white p-6 shadow-sm shadow-black/5 dark:border-white/15 dark:bg-black dark:shadow-none";
+import { cardClass, Venues } from "./Venues";
 
 const linkClass = "font-medium text-zinc-950 underline underline-offset-4 dark:text-zinc-50";
 
@@ -40,23 +37,7 @@ export function Proof({
         </div>
       ) : null}
 
-      <div className={cardClass}>
-        <h3
-          id="taught-and-spoke-at"
-          className="text-lg font-semibold tracking-tight text-zinc-950 dark:text-zinc-50"
-        >
-          Taught and spoke at
-        </h3>
-        <ul aria-labelledby="taught-and-spoke-at" className="mt-4 grid gap-3 sm:grid-cols-2">
-          {venues.map((v) => (
-            <li key={v.name} className="text-sm leading-6 text-zinc-600 dark:text-zinc-400">
-              <span className="font-medium text-zinc-950 dark:text-zinc-50">{v.name}</span>
-              <br />
-              {v.note}
-            </li>
-          ))}
-        </ul>
-      </div>
+      <Venues />
 
       <p className="text-base text-zinc-600 dark:text-zinc-400">
         I write about this on{" "}
