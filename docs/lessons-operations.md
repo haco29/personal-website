@@ -4,7 +4,7 @@
 
 ## How it works
 
-- `proxy.ts` runs Clerk on `/lessons/*` only. Everything there except the sign-in and sign-up pages needs a signed-in user.
+- `proxy.ts` runs Clerk on `/lessons/*` only. The lessons page and the deck route each check sign-in themselves.
 - `app/lessons/page.tsx` lists the lessons from `lib/lessons.ts`.
 - `app/lessons/decks/[...path]/route.ts` serves a lesson deck or a file under `assets/` from `presentations/` in the slides repo. Other files return 404.
 - Responses are `Cache-Control: private` so the CDN never caches them, and `X-Robots-Tag: noindex`. `robots.txt` also disallows `/lessons`.
