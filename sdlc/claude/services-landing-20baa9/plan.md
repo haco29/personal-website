@@ -13,7 +13,7 @@
 ### Phase 2: Pages
 
 - [x] Task 5: Nav and footer for the services site
-- [ ] Task 6: Proof and workshop topics components
+- [x] Task 6: Proof and workshop topics components
 - [ ] Task 7: /workshop landing page
 - [ ] Task 8: Home page as the services pitch
 - [ ] Checkpoint: home, /workshop and /contact render with the spec's sections and CTAs; nav matches the spec signed in and out and on /workshop; `pnpm check` passes; nav checked at 375px in a browser
