@@ -5,7 +5,7 @@
 ### Phase 1: Lead capture
 - [x] Task 1: Validate a contact submission
 - [x] Task 2: Contact API route that emails a lead via Resend
-- [ ] Task 3: Contact form with UTM capture
+- [x] Task 3: Contact form with UTM capture
 - [ ] Task 4: /contact page with booking link
 - [ ] Checkpoint: valid, invalid, honeypot and Resend-failure paths are covered by tests; /contact renders the form and email fallback; `pnpm check` passes
 
