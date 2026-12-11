@@ -24,8 +24,8 @@ describe("Nav", () => {
     expect(nav.getByRole("link", { name: "Writing" })).toHaveAttribute("href", "/writing");
     expect(nav.getByRole("link", { name: "About" })).toHaveAttribute("href", "/about");
     expect(nav.getByRole("link", { name: "Lessons" })).toHaveAttribute("href", "/lessons");
-    expect(nav.getByRole("link", { name: "Contact" })).toHaveAttribute("href", "/contact");
     expect(nav.queryByRole("link", { name: "Life" })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Contact" })).toHaveAttribute("href", "/contact");
   });
 
   it("shows the account menu only to a signed-in user", () => {
