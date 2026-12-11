@@ -8,7 +8,14 @@ import { readUtm } from "../../lib/utm";
 import { email } from "../../content/contact";
 import { primaryButton } from "./styles";
 
-type Status = "idle" | "sending" | "sent" | "error";
+type Status = "idle" | "sending" | "sent" | "invalid" | "error";
+
+const FIELD_NAMES: Record<string, string> = {
+  name: "name",
+  email: "email address",
+  company: "company",
+  message: "message",
+};
 
 const inputClass =
   "mt-2 block w-full rounded-xl border border-black/10 bg-white px-4 py-3 text-base text-zinc-950 placeholder:text-zinc-400 focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none dark:border-white/15 dark:bg-black dark:text-zinc-50";
@@ -17,6 +24,7 @@ const labelClass = "block text-sm font-medium text-zinc-700 dark:text-zinc-300";
 export function ContactForm() {
   const id = useId();
   const [status, setStatus] = useState<Status>("idle");
+  const [invalid, setInvalid] = useState<string[]>([]);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -30,8 +38,18 @@ export function ContactForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...fields, ...readUtm(window.location.search) }),
       });
+      if (response.status === 400) {
+        const { errors = [] } = (await response.json()) as { errors?: string[] };
+        const fields = errors.filter((field) => field in FIELD_NAMES);
+        if (fields.length > 0) {
+          setInvalid(fields);
+          setStatus("invalid");
+          return;
+        }
+      }
       if (!response.ok) throw new Error(`Status ${response.status}`);
 
+      setInvalid([]);
       setStatus("sent");
       form.reset();
       track("lead_submitted", { page: window.location.pathname });
@@ -50,6 +68,7 @@ export function ContactForm() {
           <input
             id={`${id}-name`}
             name="name"
+            aria-invalid={invalid.includes("name") || undefined}
             required
             maxLength={100}
             autoComplete="name"
@@ -63,6 +82,7 @@ export function ContactForm() {
           <input
             id={`${id}-email`}
             name="email"
+            aria-invalid={invalid.includes("email") || undefined}
             type="email"
             required
             maxLength={254}
@@ -78,6 +98,7 @@ export function ContactForm() {
         <input
           id={`${id}-company`}
           name="company"
+          aria-invalid={invalid.includes("company") || undefined}
           maxLength={100}
           autoComplete="organization"
           className={inputClass}
@@ -90,6 +111,7 @@ export function ContactForm() {
         <textarea
           id={`${id}-message`}
           name="message"
+          aria-invalid={invalid.includes("message") || undefined}
           required
           maxLength={5000}
           rows={5}
@@ -100,7 +122,7 @@ export function ContactForm() {
 
       {/* Hidden from people; bots that fill every field give themselves away. */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
-        <label htmlFor={`${id}-${HONEYPOT_FIELD}`}>Website</label>
+        <label htmlFor={`${id}-${HONEYPOT_FIELD}`}>Leave this empty</label>
         <input
           id={`${id}-${HONEYPOT_FIELD}`}
           name={HONEYPOT_FIELD}
@@ -118,6 +140,13 @@ export function ContactForm() {
           {status === "sent" ? "Thanks, your message was sent. I'll reply by email." : null}
         </p>
       </div>
+
+      {status === "invalid" ? (
+        <p role="alert" className="text-sm text-red-700 dark:text-red-400">
+          Please check your {invalid.map((field) => FIELD_NAMES[field]).join(" and ")} and try
+          again.
+        </p>
+      ) : null}
 
       {status === "error" ? (
         <p role="alert" className="text-sm text-red-700 dark:text-red-400">

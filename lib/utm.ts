@@ -1,4 +1,4 @@
-import { UTM_KEYS, type Utm } from "./contact-fields";
+import { UTM_KEYS, UTM_MAX_LENGTH, type Utm } from "./contact-fields";
 
 // Keeps the UTM parameters of the page a visitor landed on, so a lead who
 // arrives from an ad and then browses to the form still carries them.
@@ -8,7 +8,12 @@ function fromSearch(search: string): Utm {
   const params = new URLSearchParams(search);
   const utm: Utm = {};
   for (const key of UTM_KEYS) {
-    const value = params.get(key);
+    // Tidied to what the server accepts, so tracking data never blocks a lead.
+    const value = params
+      .get(key)
+      ?.replace(/[\r\n]+/g, " ")
+      .trim()
+      .slice(0, UTM_MAX_LENGTH);
     if (value) utm[key] = value;
   }
   return utm;

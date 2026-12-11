@@ -1,6 +1,9 @@
 // Field names shared by the contact form (client) and the contact route (server).
 
-export const HONEYPOT_FIELD = "website";
+// A name autofill doesn't recognise, so real visitors never fill it by accident.
+export const HONEYPOT_FIELD = "hp_extra_info";
+
+export const UTM_MAX_LENGTH = 200;
 
 export const UTM_KEYS = [
   "utm_source",

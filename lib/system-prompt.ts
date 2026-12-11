@@ -1,7 +1,7 @@
 import { profile } from "../content/profile";
 import { writing } from "../content/writing";
 import { life } from "../content/life";
-import { pricingNote, services, venues } from "../content/services";
+import { services, venues } from "../content/services";
 
 /**
  * Builds a comprehensive system prompt containing Harel's content.
@@ -49,7 +49,9 @@ export function buildSystemPrompt(): string {
   services.forEach((service) => {
     sections.push(`- ${service.name}: ${service.description}`);
   });
-  sections.push(pricingNote);
+  sections.push(
+    "Pricing depends on the format and is agreed on a call; there are no public prices.",
+  );
   sections.push("Taught and spoke at:");
   venues.forEach((venue) => {
     sections.push(`- ${venue.name}: ${venue.note}`);

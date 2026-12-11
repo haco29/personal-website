@@ -1,7 +1,7 @@
 // Checks a contact form submission. The endpoint is public, so every field is
 // bounded, and nothing that reaches an email header may contain a line break.
 
-import { HONEYPOT_FIELD, UTM_KEYS, type Utm } from "./contact-fields";
+import { HONEYPOT_FIELD, UTM_KEYS, UTM_MAX_LENGTH, type Utm } from "./contact-fields";
 
 export type Lead = {
   name: string;
@@ -49,7 +49,7 @@ export function parseContact(input: unknown): ParseResult {
     message: text(body.message, 5000, { singleLine: false }),
   };
   const utmValues = UTM_KEYS.map(
-    (key) => [key, text(body[key], 200, { required: false })] as const,
+    (key) => [key, text(body[key], UTM_MAX_LENGTH, { required: false })] as const,
   );
 
   const errors = [

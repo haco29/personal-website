@@ -30,7 +30,9 @@ describe("parseContact", () => {
   });
 
   it("treats a filled honeypot as spam", () => {
-    expect(parseContact({ ...valid, website: "http://spam.example" })).toEqual({ kind: "spam" });
+    expect(parseContact({ ...valid, hp_extra_info: "http://spam.example" })).toEqual({
+      kind: "spam",
+    });
   });
 
   it.each([

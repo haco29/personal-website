@@ -5,10 +5,10 @@ The contact form on `/contact` and `/workshop` emails each lead to haco29@gmail.
 ## How it works
 
 - `app/components/ContactForm.tsx` posts JSON to `app/api/contact/route.ts`.
-- `lib/contact.ts` checks the fields: bounded lengths, one plain email address, no line breaks in anything that reaches a header. A hidden `website` field catches bots; a submission that fills it gets a success response and sends nothing.
+- `lib/contact.ts` checks the fields: bounded lengths, one plain email address, no line breaks in anything that reaches a header. A hidden `hp_extra_info` field catches bots; a submission that fills it gets a success response and sends nothing.
 - The route accepts only `application/json` bodies up to 16 KB, so a cross-site HTML form can't post to it.
 - The email is plain text, to the fixed address above, with the visitor's address as reply-to. The visitor gets no email.
-- UTM parameters from the visitor's first page with them (`utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content`) are kept in `sessionStorage` and included in the lead email, so you can see which ad brought the lead.
+- UTM parameters from the visitor's first page with them (`utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content`) are kept in `sessionStorage` (each trimmed to 200 characters) and included in the lead email, so you can see which ad brought the lead.
 - Vercel Analytics gets a `lead_submitted` event on success and `booking_clicked` when someone clicks the booking link. Custom events show in the Vercel dashboard on the Pro plan.
 - If Resend fails, the form tells the visitor to email directly, and the function log says why (the status code only, never the lead's details).
 

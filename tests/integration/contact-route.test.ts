@@ -60,7 +60,7 @@ describe("contact route (integration)", () => {
   });
 
   it("accepts a filled honeypot silently and sends nothing", async () => {
-    const response = await post({ ...lead, website: "http://spam.example" });
+    const response = await post({ ...lead, hp_extra_info: "http://spam.example" });
 
     expect(response.status).toBe(200);
     expect(fetchMock).not.toHaveBeenCalled();

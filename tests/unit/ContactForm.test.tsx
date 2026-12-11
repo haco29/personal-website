@@ -47,7 +47,7 @@ describe("ContactForm", () => {
       email: "dana@example.com",
       company: "Acme",
       message: "We want a workshop.",
-      website: "",
+      hp_extra_info: "",
     });
     expect(trackMock).toHaveBeenCalledWith("lead_submitted", { page: "/contact" });
   });
@@ -73,6 +73,29 @@ describe("ContactForm", () => {
     await fillAndSubmit();
 
     expect(screen.getByRole("button", { name: "Sending…" })).toBeDisabled();
+  });
+
+  it("keeps long tracking values from blocking the lead", async () => {
+    window.history.pushState({}, "", `/?utm_content=${"a".repeat(300)}`);
+    render(<UtmCapture />);
+    render(<ContactForm />);
+
+    await fillAndSubmit();
+
+    expect(sentBody(fetchMock).utm_content).toHaveLength(200);
+  });
+
+  it("says which field to fix when the server rejects one", async () => {
+    fetchMock.mockResolvedValue(Response.json({ ok: false, errors: ["email"] }, { status: 400 }));
+    render(<ContactForm />);
+
+    await fillAndSubmit();
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Please check your email address and try again.",
+    );
+    expect(screen.getByLabelText("Email")).toHaveAttribute("aria-invalid", "true");
+    expect(trackMock).not.toHaveBeenCalled();
   });
 
   it("offers the email address when sending fails", async () => {
