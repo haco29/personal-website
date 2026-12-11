@@ -91,9 +91,7 @@ export function parseContact(input: unknown): ParseResult {
 
 /** Plain text only: visitor input never becomes HTML in the inbox. */
 export function formatLeadEmail(lead: Lead) {
-  const utmLines = UTM_KEYS.filter((key) => lead.utm[key]).map(
-    (key) => `${key}: ${lead.utm[key]}`,
-  );
+  const utmLines = UTM_KEYS.filter((key) => lead.utm[key]).map((key) => `${key}: ${lead.utm[key]}`);
 
   const text = [
     `Name: ${lead.name}`,
