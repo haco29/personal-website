@@ -12,7 +12,11 @@ describe("Home page (integration)", () => {
         name: "I help engineering teams build software with AI agents, and do it well.",
       }),
     ).toBeVisible();
-    expect(screen.getByText("Independent AI-for-Developers Consultant & Lecturer")).toBeVisible();
+    expect(
+      screen.getByText(
+        "Staff Engineer & AI Lead at Verbit · AI-for-Developers Lecturer & Consultant",
+      ),
+    ).toBeVisible();
     const contactLinks = screen.getAllByRole("link", { name: "Get in touch" });
     expect(contactLinks.length).toBeGreaterThan(0);
     for (const link of contactLinks) expect(link).toHaveAttribute("href", "/contact");
@@ -55,7 +59,7 @@ describe("Home page (integration)", () => {
   it("introduces Harel's day job and links to the full story", () => {
     render(<HomePage />);
 
-    expect(screen.getByText(/Staff Engineer & AI Lead at Verbit/)).toBeVisible();
+    expect(screen.getByText(/By day I'm Staff Engineer & AI Lead at Verbit/)).toBeVisible();
     expect(screen.getByRole("link", { name: "More about me" })).toHaveAttribute("href", "/about");
   });
 });

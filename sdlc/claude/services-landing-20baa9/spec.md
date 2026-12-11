@@ -10,7 +10,7 @@ Framing, matching his LinkedIn (read 2026-12-11): "Independent AI-for-Developers
 
 ## Success criteria
 
-- Home (`/`) hero has the headline "I help engineering teams build software with AI agents, and do it well.", the title "Independent AI-for-Developers Consultant & Lecturer", a primary CTA to `/contact` and a secondary CTA to `/workshop`.
+- Home (`/`) hero has the headline "I help engineering teams build software with AI agents, and do it well.", the title "Staff Engineer & AI Lead at Verbit · AI-for-Developers Lecturer & Consultant" (changed after the PR opened: Harel wants the Verbit role up front and no "independent"), a primary CTA to `/contact` and a secondary CTA to `/workshop`.
 - Home shows, in order: hero, services (4 cards), workshop topics, proof (quotes, venues, writing/GitHub), short about (with the Verbit line), contact CTA. "What I optimize for" and "Coming soon" are gone from home.
 - Services: team workshops, talks/lectures, AI adoption consulting, frontend architecture. No prices anywhere; the copy says pricing is discussed on a call.
 - `/workshop` exists: one offer (the AIDD workshop for teams), the topics from `lib/lessons.ts` (titles + one line, no deck links), "format and length tailored to your team" (no session count), the proof section, and the contact form inline. The page keeps the normal nav (changed after the PR opened: Harel isn't running ads soon, and the header vanishing when clicking Workshop felt broken).

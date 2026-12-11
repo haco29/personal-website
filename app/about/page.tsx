@@ -14,11 +14,11 @@ import harel from "../harel.jpeg";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "About Harel Coman: independent AI-for-developers consultant and lecturer, and Staff Engineer & AI Lead at Verbit.",
+    "About Harel Coman: Staff Engineer & AI Lead at Verbit, and lecturer and consultant on AI-driven development.",
   openGraph: {
     title: "About · harelcoman",
     description:
-      "About Harel Coman: independent AI-for-developers consultant and lecturer, and Staff Engineer & AI Lead at Verbit.",
+      "About Harel Coman: Staff Engineer & AI Lead at Verbit, and lecturer and consultant on AI-driven development.",
     url: "/about",
   },
 };

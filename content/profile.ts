@@ -27,15 +27,14 @@ export const profile = {
   email,
   github,
   devto,
-  // Matches the LinkedIn headline.
-  title: "Independent AI-for-Developers Consultant & Lecturer",
+  title: "Staff Engineer & AI Lead at Verbit · AI-for-Developers Lecturer & Consultant",
   headline: "I help engineering teams build software with AI agents, and do it well.",
   role: "Staff Engineer & AI Lead at Verbit",
   location: "Tel Aviv District, Israel",
   yearsExperience: "10+ years",
   // Used for the site's and the home page's search and share descriptions.
   summary:
-    "Harel Coman, independent AI-for-developers consultant and lecturer. Workshops, talks and consulting for engineering teams on AI coding tools, agents, and rolling out AI safely.",
+    "Harel Coman, Staff Engineer & AI Lead at Verbit, and lecturer and consultant on AI-driven development. Workshops, talks and consulting for engineering teams on AI coding tools, agents, and rolling out AI safely.",
   tagline:
     "Workshops, talks and consulting for R&D teams on AI coding tools, agents, and rolling out AI safely.",
   bio: [

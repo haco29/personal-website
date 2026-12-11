@@ -84,7 +84,7 @@
 
 ### Task 8: Home page as the services pitch
 
-- Acceptance: hero has the h1 "I help engineering teams build software with AI agents, and do it well.", the title "Independent AI-for-Developers Consultant & Lecturer", a primary link to `/contact` and a secondary link to `/workshop`
+- Acceptance: hero has the h1 "I help engineering teams build software with AI agents, and do it well.", the title (now "Staff Engineer & AI Lead at Verbit · AI-for-Developers Lecturer & Consultant", see spec), a primary link to `/contact` and a secondary link to `/workshop`
 - Acceptance: section headings appear in order: services (4 cards: team workshops, talks and lectures, AI adoption consulting, frontend architecture, with "pricing on a call"), workshop topics, proof, short about (with "Staff Engineer & AI Lead at Verbit" and a link to /about), contact CTA; "What I optimize for" and "Coming soon" are gone
 - Verify: `pnpm vitest run tests/integration/home-page.test.tsx`
 - Files: `app/page.tsx`, `content/profile.ts`, `content/services.ts`, `tests/integration/home-page.test.tsx`
