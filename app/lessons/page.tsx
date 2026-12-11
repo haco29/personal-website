@@ -1,9 +1,12 @@
 import { UserButton } from "@clerk/nextjs";
+import { auth } from "@clerk/nextjs/server";
 
 import { Container } from "../components/Container";
 import { lessons } from "../../lib/lessons";
 
-export default function LessonsPage() {
+export default async function LessonsPage() {
+  await auth.protect();
+
   return (
     <div className="font-sans">
       <Container>

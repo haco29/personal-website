@@ -7,7 +7,6 @@ function notFound() {
 }
 
 export async function GET(_request: Request, { params }: { params: Promise<{ path: string[] }> }) {
-  // proxy.ts already guards /lessons; this check keeps the route safe on its own.
   const { userId } = await auth();
   if (!userId) {
     return notFound();

@@ -4,12 +4,15 @@ import { vi } from "vitest";
 vi.mock("@clerk/nextjs", () => ({
   UserButton: () => <button type="button">Account</button>,
 }));
+vi.mock("@clerk/nextjs/server", () => ({
+  auth: { protect: vi.fn().mockResolvedValue({ userId: "user_1" }) },
+}));
 
 import LessonsPage from "../../app/lessons/page";
 
 describe("Lessons page (integration)", () => {
-  it("links each lesson to its deck", () => {
-    render(<LessonsPage />);
+  it("links each lesson to its deck", async () => {
+    render(await LessonsPage());
 
     expect(screen.getByRole("heading", { level: 1, name: "Lessons" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /AIDD Infra Gate/ })).toHaveAttribute(
