@@ -12,7 +12,7 @@
 
 ### Phase 2: Pages
 
-- [ ] Task 5: Nav and footer for the services site
+- [x] Task 5: Nav and footer for the services site
 - [ ] Task 6: Proof and workshop topics components
 - [ ] Task 7: /workshop landing page
 - [ ] Task 8: Home page as the services pitch

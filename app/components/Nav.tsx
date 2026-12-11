@@ -2,15 +2,8 @@ import Link from "next/link";
 
 import { Logo } from "./Logo";
 import { Container } from "./Container";
+import { NavLinks } from "./NavLinks";
 import { NavUser } from "./NavUser";
-
-const navItems = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
-  { href: "/life", label: "Life" },
-  { href: "/writing", label: "Writing" },
-  { href: "/lessons", label: "Lessons" },
-] as const;
 
 export function Nav() {
   return (
@@ -24,17 +17,7 @@ export function Nav() {
           >
             <Logo />
           </Link>
-          <nav className="order-last -mx-2 flex w-full items-center gap-0.5 sm:order-none sm:mx-0 sm:ml-auto sm:w-auto sm:gap-1">
-            {navItems.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="rounded-full px-2 py-2 text-sm font-medium text-zinc-600 transition-colors hover:text-zinc-950 focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none sm:px-3 dark:text-zinc-300 dark:hover:text-zinc-50"
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
+          <NavLinks />
           <NavUser />
         </div>
       </Container>
