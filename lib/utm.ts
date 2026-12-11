@@ -1,4 +1,4 @@
-import { UTM_KEYS, type Utm } from "./contact";
+import { UTM_KEYS, type Utm } from "./contact-fields";
 
 // Keeps the UTM parameters of the page a visitor landed on, so a lead who
 // arrives from an ad and then browses to the form still carries them.

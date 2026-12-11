@@ -1,18 +1,7 @@
 // Checks a contact form submission. The endpoint is public, so every field is
 // bounded, and nothing that reaches an email header may contain a line break.
 
-export const HONEYPOT_FIELD = "website";
-
-export const UTM_KEYS = [
-  "utm_source",
-  "utm_medium",
-  "utm_campaign",
-  "utm_term",
-  "utm_content",
-] as const;
-
-export type UtmKey = (typeof UTM_KEYS)[number];
-export type Utm = Partial<Record<UtmKey, string>>;
+import { HONEYPOT_FIELD, UTM_KEYS, type Utm } from "./contact-fields";
 
 export type Lead = {
   name: string;
@@ -31,14 +20,13 @@ const LINE_BREAK = /[\r\n]/;
 // One plain address: no lists, display names or header characters.
 const EMAIL = /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/;
 
+/** The trimmed value, "" when optional and empty, or null when invalid. */
 function text(value: unknown, max: number, { singleLine = true, required = true } = {}) {
-  if (value === undefined || value === null || value === "") {
-    return required ? null : "";
-  }
+  if (value === undefined || value === null) value = "";
   if (typeof value !== "string") return null;
 
   const trimmed = value.trim();
-  if (required && trimmed === "") return null;
+  if (trimmed === "") return required ? null : "";
   if (trimmed.length > max) return null;
   if (singleLine && LINE_BREAK.test(trimmed)) return null;
   return trimmed;
@@ -54,38 +42,40 @@ export function parseContact(input: unknown): ParseResult {
     return { kind: "spam" };
   }
 
-  const errors: string[] = [];
+  const fields = {
+    name: text(body.name, 100),
+    email: text(body.email, 254),
+    company: text(body.company, 100, { required: false }),
+    message: text(body.message, 5000, { singleLine: false }),
+  };
+  const utmValues = UTM_KEYS.map(
+    (key) => [key, text(body[key], 200, { required: false })] as const,
+  );
 
-  const name = text(body.name, 100);
-  if (name === null) errors.push("name");
+  const errors = [
+    ...Object.entries(fields)
+      .filter(([key, value]) => value === null || (key === "email" && !EMAIL.test(value)))
+      .map(([key]) => key),
+    ...utmValues.filter(([, value]) => value === null).map(([key]) => key),
+  ];
 
-  const email = text(body.email, 254);
-  if (email === null || !EMAIL.test(email)) errors.push("email");
-
-  const company = text(body.company, 100, { required: false });
-  if (company === null) errors.push("company");
-
-  const message = text(body.message, 5000, { singleLine: false });
-  if (message === null) errors.push("message");
-
-  const utm: Utm = {};
-  for (const key of UTM_KEYS) {
-    const value = text(body[key], 200, { required: false });
-    if (value === null) errors.push(key);
-    else if (value) utm[key] = value;
+  const { name, email, company, message } = fields;
+  if (
+    errors.length > 0 ||
+    name === null ||
+    email === null ||
+    company === null ||
+    message === null
+  ) {
+    return { kind: "invalid", errors };
   }
 
-  if (errors.length > 0) return { kind: "invalid", errors };
+  const utm: Utm = {};
+  for (const [key, value] of utmValues) if (value) utm[key] = value;
 
   return {
     kind: "ok",
-    lead: {
-      name: name!,
-      email: email!,
-      ...(company ? { company } : {}),
-      message: message!,
-      utm,
-    },
+    lead: { name, email, ...(company ? { company } : {}), message, utm },
   };
 }
 

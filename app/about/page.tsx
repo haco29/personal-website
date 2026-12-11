@@ -7,6 +7,7 @@ import { Section } from "../components/Section";
 import { Tag } from "../components/Tag";
 import { Timeline, TimelineItem } from "../components/Timeline";
 import { Venues } from "../components/Venues";
+import { textLink } from "../components/styles";
 import { profile } from "../../content/profile";
 import harel from "../harel.jpeg";
 
@@ -59,16 +60,10 @@ export default function AboutPage() {
             </p>
             <Venues />
             <div className="flex flex-wrap gap-x-6 gap-y-2">
-              <Link
-                href="/workshop"
-                className="text-base font-medium text-zinc-950 underline underline-offset-4 dark:text-zinc-50"
-              >
+              <Link href="/workshop" className={`text-base ${textLink}`}>
                 See the workshop
               </Link>
-              <Link
-                href="/contact"
-                className="text-base font-medium text-zinc-950 underline underline-offset-4 dark:text-zinc-50"
-              >
+              <Link href="/contact" className={`text-base ${textLink}`}>
                 Get in touch
               </Link>
             </div>

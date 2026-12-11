@@ -1,4 +1,4 @@
-// Only real quotes, word for word, with the person's OK. An empty list hides the block.
+// Only real quotes, word for word. An empty list hides the block.
 
 export type Testimonial = {
   quote: string;

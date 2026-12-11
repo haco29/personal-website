@@ -3,10 +3,10 @@
 import { track } from "@vercel/analytics";
 import { useId, useState, type FormEvent } from "react";
 
-import { HONEYPOT_FIELD } from "../../lib/contact";
+import { HONEYPOT_FIELD } from "../../lib/contact-fields";
 import { readUtm } from "../../lib/utm";
-
-const EMAIL = "haco29@gmail.com";
+import { email } from "../../content/contact";
+import { primaryButton } from "./styles";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -111,11 +111,7 @@ export function ContactForm() {
       </div>
 
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-        <button
-          type="submit"
-          disabled={status === "sending"}
-          className="inline-flex h-12 items-center justify-center rounded-full bg-zinc-950 px-6 text-base font-medium text-white transition-colors hover:bg-zinc-800 focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none disabled:opacity-60 dark:bg-zinc-50 dark:text-zinc-950 dark:hover:bg-zinc-200"
-        >
+        <button type="submit" disabled={status === "sending"} className={primaryButton}>
           {status === "sending" ? "Sending…" : "Send"}
         </button>
         <p role="status" className="text-sm text-zinc-700 dark:text-zinc-300">
@@ -126,8 +122,8 @@ export function ContactForm() {
       {status === "error" ? (
         <p role="alert" className="text-sm text-red-700 dark:text-red-400">
           Sorry, that didn&apos;t go through. Please email me at{" "}
-          <a href={`mailto:${EMAIL}`} className="font-medium underline underline-offset-4">
-            {EMAIL}
+          <a href={`mailto:${email}`} className="font-medium underline underline-offset-4">
+            {email}
           </a>
           .
         </p>

@@ -1,9 +1,9 @@
 import { formatLeadEmail, parseContact } from "../../../lib/contact";
+import { profile } from "../../../content/profile";
 
 // Emails contact form leads to Harel through Resend. See docs/contact-operations.md.
 export const runtime = "nodejs";
 
-const LEADS_TO = "haco29@gmail.com";
 // Resend's test sender works until harelcoman.dev is verified in Resend.
 const DEFAULT_FROM = "harelcoman.dev <onboarding@resend.dev>";
 const MAX_BODY_BYTES = 16 * 1024;
@@ -18,6 +18,10 @@ export async function POST(req: Request) {
     return json({ ok: false }, 415);
   }
 
+  // Reject by the declared size before reading; check the real size after.
+  if (Number(req.headers.get("content-length")) > MAX_BODY_BYTES) {
+    return json({ ok: false }, 400);
+  }
   const raw = await req.text();
   if (raw.length > MAX_BODY_BYTES) {
     return json({ ok: false }, 400);
@@ -48,7 +52,7 @@ export async function POST(req: Request) {
       headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
       body: JSON.stringify({
         from: process.env.CONTACT_FROM_EMAIL || DEFAULT_FROM,
-        to: [LEADS_TO],
+        to: [profile.email],
         reply_to: result.lead.email,
         subject,
         text,

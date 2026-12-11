@@ -1,4 +1,15 @@
 import { render, screen, within } from "@testing-library/react";
+import { vi } from "vitest";
+
+const { content } = vi.hoisted(() => ({ content: { quotes: null as unknown[] | null } }));
+vi.mock("../../content/testimonials", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("../../content/testimonials")>();
+  return {
+    get testimonials() {
+      return content.quotes ?? actual.testimonials;
+    },
+  };
+});
 
 import { Proof } from "../../app/components/Proof";
 import { WorkshopTopics } from "../../app/components/WorkshopTopics";
@@ -33,7 +44,9 @@ describe("Proof", () => {
   });
 
   it("shows no quotes block when there are no quotes", () => {
-    render(<Proof testimonials={[]} />);
+    content.quotes = [];
+    render(<Proof />);
+    content.quotes = null;
 
     expect(screen.queryByRole("figure")).not.toBeInTheDocument();
     expect(screen.getByRole("list", { name: "Taught and spoke at" })).toBeVisible();

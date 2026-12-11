@@ -1,15 +1,13 @@
 import { useId } from "react";
 
 import { venues } from "../../content/services";
-
-export const cardClass =
-  "rounded-3xl border border-black/10 bg-white p-6 shadow-sm shadow-black/5 dark:border-white/15 dark:bg-black dark:shadow-none";
+import { card } from "./styles";
 
 export function Venues() {
   const headingId = useId();
 
   return (
-    <div className={cardClass}>
+    <div className={card}>
       <h3
         id={headingId}
         className="text-lg font-semibold tracking-tight text-zinc-950 dark:text-zinc-50"

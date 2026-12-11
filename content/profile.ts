@@ -1,3 +1,5 @@
+import { email } from "./contact";
+
 export type ProfileLink = {
   label: string;
   href: string;
@@ -17,14 +19,23 @@ export type SkillGroup = {
   items: string[];
 };
 
+const github = "https://github.com/haco29";
+const devto = "https://dev.to/haco29/series/34035";
+
 export const profile = {
   name: "Harel Coman",
+  email,
+  github,
+  devto,
   // Matches the LinkedIn headline.
   title: "Independent AI-for-Developers Consultant & Lecturer",
   headline: "I help engineering teams build software with AI agents, and do it well.",
   role: "Staff Engineer & AI Lead at Verbit",
   location: "Tel Aviv District, Israel",
   yearsExperience: "10+ years",
+  // Used for the site's and the home page's search and share descriptions.
+  summary:
+    "Harel Coman, independent AI-for-developers consultant and lecturer. Workshops, talks and consulting for engineering teams on AI coding tools, agents, and rolling out AI safely.",
   tagline:
     "Workshops, talks and consulting for R&D teams on AI coding tools, agents, and rolling out AI safely.",
   bio: [
@@ -42,10 +53,10 @@ export const profile = {
     "Mentoring, hiring, and raising FE quality bars",
   ],
   links: [
-    { label: "Email", href: "mailto:haco29@gmail.com" },
-    { label: "GitHub", href: "https://github.com/haco29" },
+    { label: "Email", href: `mailto:${email}` },
+    { label: "GitHub", href: github },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/harel-coman-16703289/" },
-    { label: "DEV.to", href: "https://dev.to/haco29/series/34035" },
+    { label: "DEV.to", href: devto },
   ] satisfies ProfileLink[],
   experience: [
     {

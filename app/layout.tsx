@@ -20,19 +20,16 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const siteDescription =
-  "Harel Coman, independent AI-for-developers consultant and lecturer. Workshops, talks and consulting for engineering teams on AI coding tools, agents, and rolling out AI safely.";
-
 export const metadata: Metadata = {
   metadataBase: new URL("https://harelcoman.dev"),
   title: {
     default: "harelcoman",
     template: "%s · harelcoman",
   },
-  description: siteDescription,
+  description: profile.summary,
   openGraph: {
     title: "harelcoman",
-    description: siteDescription,
+    description: profile.summary,
     url: "/",
     siteName: "harelcoman",
     type: "website",
@@ -48,7 +45,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary",
     title: "harelcoman",
-    description: siteDescription,
+    description: profile.summary,
     images: ["/twitter-image"],
   },
 };

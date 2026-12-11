@@ -3,34 +3,30 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { Container } from "./components/Container";
+import { HeroBackdrop } from "./components/HeroBackdrop";
 import { Proof } from "./components/Proof";
 import { Section } from "./components/Section";
 import { WorkshopTopics } from "./components/WorkshopTopics";
+import { card, primaryButton, secondaryButton, textLink } from "./components/styles";
 import { profile } from "../content/profile";
 import { pricingNote, services } from "../content/services";
 import harel from "./harel.jpeg";
 
-const description =
-  "Harel Coman, independent AI-for-developers consultant and lecturer. Workshops, talks and consulting for engineering teams on AI coding tools and agents.";
-
 export const metadata: Metadata = {
   title: { absolute: "Harel Coman · AI-driven development workshops and consulting" },
-  description,
-  openGraph: { title: "Harel Coman · AI-driven development", description, url: "/" },
+  description: profile.summary,
+  openGraph: {
+    title: "Harel Coman · AI-driven development",
+    description: profile.summary,
+    url: "/",
+  },
 };
-
-const primaryButton =
-  "inline-flex h-12 items-center justify-center rounded-full bg-zinc-950 px-6 text-base font-medium text-white transition-colors hover:bg-zinc-800 focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none dark:bg-zinc-50 dark:text-zinc-950 dark:hover:bg-zinc-200";
-const secondaryButton =
-  "inline-flex h-12 items-center justify-center rounded-full border border-black/10 bg-white px-6 text-base font-medium text-zinc-950 transition-colors hover:bg-zinc-50 focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none dark:border-white/15 dark:bg-black dark:text-zinc-50 dark:hover:bg-white/5";
-const card =
-  "rounded-3xl border border-black/10 bg-white p-6 shadow-sm shadow-black/5 dark:border-white/15 dark:bg-black dark:shadow-none";
 
 export default function Home() {
   return (
     <div className="font-sans">
       <div className="relative overflow-hidden">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(900px_circle_at_20%_-10%,rgba(16,185,129,0.20),transparent_50%),radial-gradient(800px_circle_at_80%_0%,rgba(34,211,238,0.18),transparent_45%)] dark:bg-[radial-gradient(900px_circle_at_20%_-10%,rgba(16,185,129,0.18),transparent_50%),radial-gradient(800px_circle_at_80%_0%,rgba(34,211,238,0.14),transparent_45%)]" />
+        <HeroBackdrop />
         <Container>
           <div className="relative py-14 sm:py-20">
             <div className="flex flex-col items-center gap-10 text-center sm:flex-row sm:items-start sm:text-left">
@@ -90,10 +86,7 @@ export default function Home() {
 
         <Section title="What the workshop covers" eyebrow="AI-Driven Development workshop">
           <WorkshopTopics />
-          <Link
-            href="/workshop"
-            className="mt-6 inline-block text-base font-medium text-zinc-950 underline underline-offset-4 dark:text-zinc-50"
-          >
+          <Link href="/workshop" className={`mt-6 inline-block text-base ${textLink}`}>
             More about the workshop
           </Link>
         </Section>
@@ -109,10 +102,7 @@ export default function Home() {
               developer experience, and train engineers to use AI coding tools well. Separately, I
               run my own practice, AIDD, teaching developers and teams to build with AI.
             </p>
-            <Link
-              href="/about"
-              className="mt-4 inline-block text-base font-medium text-zinc-950 underline underline-offset-4 dark:text-zinc-50"
-            >
+            <Link href="/about" className={`mt-4 inline-block text-base ${textLink}`}>
               More about me
             </Link>
           </div>

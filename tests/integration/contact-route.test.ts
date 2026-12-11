@@ -80,10 +80,9 @@ describe("contact route (integration)", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it("rejects a body over 16 KB", async () => {
-    const response = await post({ ...lead, message: "a".repeat(17_000) });
-
-    expect(response.status).toBe(400);
+  it("rejects a body over 16 KB, by its declared or its real size", async () => {
+    expect((await post(lead, { "Content-Length": "20000" })).status).toBe(400);
+    expect((await post({ ...lead, message: "a".repeat(17_000) })).status).toBe(400);
     expect(fetchMock).not.toHaveBeenCalled();
   });
 

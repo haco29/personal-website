@@ -1,14 +1,12 @@
 import { lessons } from "../../lib/lessons";
+import { card } from "./styles";
 
 // The workshop's lessons as a public outline. The decks themselves stay behind sign-in.
 export function WorkshopTopics() {
   return (
     <ol className="grid gap-4 sm:grid-cols-2">
       {lessons.map((lesson) => (
-        <li
-          key={lesson.file}
-          className="flex items-start gap-4 rounded-3xl border border-black/10 bg-white p-6 shadow-sm shadow-black/5 dark:border-white/15 dark:bg-black dark:shadow-none"
-        >
+        <li key={lesson.file} className={`flex items-start gap-4 ${card}`}>
           <span
             aria-hidden="true"
             className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-sm font-semibold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300"
