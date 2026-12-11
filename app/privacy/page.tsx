@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 
 import { Container } from "../components/Container";
+import { textLink } from "../components/styles";
+import { profile } from "../../content/profile";
 
 export const metadata: Metadata = {
   title: "Privacy",
-  description: "What harelcoman.dev keeps when you sign in to the lessons.",
+  description: "What harelcoman.dev keeps when you sign in to the lessons or use the contact form.",
 };
 
 export default function PrivacyPage() {
@@ -23,12 +25,15 @@ export default function PrivacyPage() {
               or share them.
             </p>
             <p>
+              If you use the contact form, your name, email, company and message are sent to my
+              email through Resend, an email service, so I can reply. If you came from a campaign
+              link, its UTM tags (which ad or post sent you) are sent too. The site itself
+              doesn&apos;t store them, and I don&apos;t sell or share them.
+            </p>
+            <p>
               To delete your account, email me at{" "}
-              <a
-                href="mailto:haco29@gmail.com"
-                className="font-medium text-zinc-950 underline underline-offset-4 dark:text-zinc-50"
-              >
-                haco29@gmail.com
+              <a href={`mailto:${profile.email}`} className={textLink}>
+                {profile.email}
               </a>
               .
             </p>

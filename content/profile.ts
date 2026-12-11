@@ -1,3 +1,5 @@
+import { email } from "./contact";
+
 export type ProfileLink = {
   label: string;
   href: string;
@@ -17,15 +19,27 @@ export type SkillGroup = {
   items: string[];
 };
 
+const github = "https://github.com/haco29";
+const devto = "https://dev.to/haco29/series/34035";
+
 export const profile = {
   name: "Harel Coman",
-  title: "Staff Engineer & AI Lead",
+  email,
+  github,
+  devto,
+  title: "Staff Engineer & AI Lead at Verbit · AI-for-Developers Lecturer & Consultant",
+  headline: "I help engineering teams build software with AI agents, and do it well.",
+  role: "Staff Engineer & AI Lead at Verbit",
   location: "Tel Aviv District, Israel",
   yearsExperience: "10+ years",
+  // Used for the site's and the home page's search and share descriptions.
+  summary:
+    "Harel Coman, Staff Engineer & AI Lead at Verbit, and lecturer and consultant on AI-driven development. Workshops, talks and consulting for engineering teams on AI coding tools, agents, and rolling out AI safely.",
   tagline:
-    "Staff-level front-end leader who still ships hands-on — building scalable UI infrastructure, raising quality bars (performance/a11y), and scaling developer leverage with an AI-first approach.",
+    "Workshops, talks and consulting for R&D teams on AI coding tools, agents, and rolling out AI safely.",
   bio: [
     "I’m a Staff Engineer & AI Lead at Verbit.ai, with over 10 years of experience building and scaling modern web and mobile applications.",
+    "Separately, I run my own practice, AIDD, teaching developers and engineering teams to build with AI: workshops, talks and consulting.",
     "I lead UI infrastructure, architecture, and front-end strategy across multiple products — focusing on performance, accessibility, CI/CD automation, and an AI-first approach to development.",
     "I’m passionate about mentoring engineers, improving developer experience, and driving cross-team alignment between product, design, and architecture.",
   ],
@@ -38,10 +52,10 @@ export const profile = {
     "Mentoring, hiring, and raising FE quality bars",
   ],
   links: [
-    { label: "Email", href: "mailto:haco29@gmail.com" },
-    { label: "GitHub", href: "https://github.com/haco29" },
+    { label: "Email", href: `mailto:${email}` },
+    { label: "GitHub", href: github },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/harel-coman-16703289/" },
-    { label: "DEV.to", href: "https://dev.to/haco29/series/34035" },
+    { label: "DEV.to", href: devto },
   ] satisfies ProfileLink[],
   experience: [
     {

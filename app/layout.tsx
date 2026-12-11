@@ -7,6 +7,7 @@ import "./globals.css";
 import { Nav } from "./components/Nav";
 import { Footer } from "./components/Footer";
 import { ChatWidget } from "./components/ChatWidget";
+import { profile } from "../content/profile";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -24,12 +25,10 @@ export const metadata: Metadata = {
     default: "harelcoman",
     template: "%s · harelcoman",
   },
-  description:
-    "Harel Coman — Staff Engineer & AI Lead. Frontend architecture, UI infrastructure, performance, accessibility, and AI-driven developer experience.",
+  description: profile.summary,
   openGraph: {
     title: "harelcoman",
-    description:
-      "Harel Coman — Staff Engineer & AI Lead. Frontend architecture, UI infrastructure, performance, accessibility, and AI-driven developer experience.",
+    description: profile.summary,
     url: "/",
     siteName: "harelcoman",
     type: "website",
@@ -45,8 +44,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary",
     title: "harelcoman",
-    description:
-      "Harel Coman — Staff Engineer & AI Lead. Frontend architecture, UI infrastructure, performance, accessibility, and AI-driven developer experience.",
+    description: profile.summary,
     images: ["/twitter-image"],
   },
 };
@@ -62,11 +60,16 @@ export default function RootLayout({
     name: "Harel Coman",
     url: "https://harelcoman.dev/",
     image: "https://harelcoman.dev/opengraph-image",
-    sameAs: [
-      "https://github.com/haco29",
-      "https://www.linkedin.com/in/harel-coman-16703289/",
-      "https://dev.to/haco29/series/34035",
+    jobTitle: profile.title,
+    knowsAbout: [
+      "AI-driven development",
+      "AI coding agents",
+      "Code review",
+      "Developer experience",
+      "Frontend architecture",
+      "Accessibility",
     ],
+    sameAs: [profile.github, "https://www.linkedin.com/in/harel-coman-16703289/", profile.devto],
   };
 
   const websiteJsonLd = {

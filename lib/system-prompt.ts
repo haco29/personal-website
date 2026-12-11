@@ -1,6 +1,7 @@
 import { profile } from "../content/profile";
 import { writing } from "../content/writing";
 import { life } from "../content/life";
+import { services, venues } from "../content/services";
 
 /**
  * Builds a comprehensive system prompt containing Harel's content.
@@ -41,6 +42,23 @@ export function buildSystemPrompt(): string {
     sections.push(`- ${highlight}`);
   });
   sections.push("");
+
+  // Services
+  sections.push("## Services (Harel's own practice, AIDD)");
+  sections.push(`Separately from his role (${profile.role}), Harel offers:`);
+  services.forEach((service) => {
+    sections.push(`- ${service.name}: ${service.description}`);
+  });
+  sections.push(
+    "If asked about prices, don't quote any; suggest getting in touch through the contact page.",
+  );
+  sections.push("Taught and spoke at:");
+  venues.forEach((venue) => {
+    sections.push(`- ${venue.name}: ${venue.note}`);
+  });
+  sections.push(
+    "To hire Harel, point people to the contact page: https://harelcoman.dev/contact. The workshop page is https://harelcoman.dev/workshop.\n",
+  );
 
   // Experience
   sections.push("## Professional Experience");

@@ -1,21 +1,24 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 
 import { Container } from "../components/Container";
 import { Section } from "../components/Section";
 import { Tag } from "../components/Tag";
 import { Timeline, TimelineItem } from "../components/Timeline";
+import { Venues } from "../components/Venues";
+import { textLink } from "../components/styles";
 import { profile } from "../../content/profile";
 import harel from "../harel.jpeg";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "About Harel Coman — Staff Engineer & AI Lead. Frontend architecture, UI infrastructure, performance, accessibility, CI/CD, and AI-driven DX.",
+    "About Harel Coman: Staff Engineer & AI Lead at Verbit, and lecturer and consultant on AI-driven development.",
   openGraph: {
     title: "About · harelcoman",
     description:
-      "About Harel Coman — Staff Engineer & AI Lead. Frontend architecture, UI infrastructure, performance, accessibility, CI/CD, and AI-driven DX.",
+      "About Harel Coman: Staff Engineer & AI Lead at Verbit, and lecturer and consultant on AI-driven development.",
     url: "/about",
   },
 };
@@ -49,6 +52,23 @@ export default function AboutPage() {
             </div>
           </div>
         </div>
+
+        <Section title="Teaching and speaking" eyebrow="My own practice">
+          <div className="grid gap-6">
+            <p className="max-w-3xl text-base leading-7 text-zinc-600 dark:text-zinc-400">
+              {profile.tagline}
+            </p>
+            <Venues />
+            <div className="flex flex-wrap gap-x-6 gap-y-2">
+              <Link href="/workshop" className={`text-base ${textLink}`}>
+                See the workshop
+              </Link>
+              <Link href="/contact" className={`text-base ${textLink}`}>
+                Get in touch
+              </Link>
+            </div>
+          </div>
+        </Section>
 
         <Section title="What I do" eyebrow="Impact areas">
           <div className="grid gap-4 sm:grid-cols-2">
