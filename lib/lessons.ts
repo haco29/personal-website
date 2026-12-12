@@ -33,6 +33,18 @@ export const lessons: readonly Lesson[] = [
     summary: "Model, harness and agent, skills, and the whole SDLC loop on a practice repo",
     file: "agentic-sdlc.html",
   },
+  {
+    number: 5,
+    title: "Never Vibe-Code Auth",
+    summary: "Use a proven auth provider like Clerk instead of letting AI improvise it",
+    file: "gated-lessons-auth.html",
+  },
+  {
+    number: 6,
+    title: "Give Your Site an MCP Server",
+    summary: "The Model Context Protocol from zero, then an MCP server on your own Next.js site",
+    file: "mcp-server.html",
+  },
 ];
 
 const contentTypes: Record<string, string> = {

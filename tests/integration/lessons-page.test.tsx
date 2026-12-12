@@ -20,6 +20,10 @@ describe("Lessons page (integration)", () => {
       "href",
       "/lessons/decks/agentic-sdlc.html",
     );
-    expect(screen.getAllByRole("listitem")).toHaveLength(4);
+    expect(screen.getByRole("link", { name: /Give Your Site an MCP Server/ })).toHaveAttribute(
+      "href",
+      "/lessons/decks/mcp-server.html",
+    );
+    expect(screen.getAllByRole("listitem")).toHaveLength(6);
   });
 });
