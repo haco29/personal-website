@@ -8,14 +8,14 @@ import { useId, type ReactNode } from "react";
 export function Marquee({
   title,
   items,
-  duration = "70s",
+  duration,
   gap = "gap-4 pe-4",
   showTitle = true,
 }: {
   /** Names the list; shown as a heading unless showTitle is false. */
   title: string;
   items: readonly { key: string; node: ReactNode }[];
-  /** Time for one full pass; longer is slower. */
+  /** Time for one full pass; longer is slower. Defaults to `--animate-marquee` in globals.css. */
   duration?: string;
   /** Space between items, and after the last one so the loop keeps the same spacing. */
   gap?: string;
@@ -50,7 +50,7 @@ export function Marquee({
       ) : null}
       <div className="group overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)] motion-reduce:overflow-x-auto">
         <div
-          style={{ animationDuration: duration }}
+          style={duration ? { animationDuration: duration } : undefined}
           className="animate-marquee flex w-max group-hover:[animation-play-state:paused] motion-reduce:animate-none"
         >
           {list(false)}
