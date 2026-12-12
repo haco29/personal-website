@@ -36,10 +36,17 @@ function QuoteCard({ t }: { t: Testimonial }) {
   );
 }
 
-export function TestimonialMarquee() {
+export function TestimonialMarquee({
+  title,
+  showTitle = true,
+}: {
+  title: string;
+  showTitle?: boolean;
+}) {
   return (
     <Marquee
-      title="In their words"
+      title={title}
+      showTitle={showTitle}
       items={testimonials.map((t) => ({ key: t.quote, node: <QuoteCard t={t} /> }))}
     />
   );

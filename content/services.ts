@@ -16,6 +16,8 @@ export const moreWorkshopTopics: readonly string[] = [
 export type Service = {
   name: string;
   description: string;
+  /** A page with more about this service. */
+  href?: string;
 };
 
 export const services: readonly Service[] = [
@@ -23,6 +25,7 @@ export const services: readonly Service[] = [
     name: "Team workshops",
     description:
       "The AI-Driven Development workshop, run for your team: hands-on work with AI agents, from setup to code review and the full development loop.",
+    href: "/workshop",
   },
   {
     name: "Talks and lectures",

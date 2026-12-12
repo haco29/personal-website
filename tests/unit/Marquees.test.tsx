@@ -1,14 +1,16 @@
 import { render, screen, within } from "@testing-library/react";
-import { Proof } from "../../app/components/Proof";
+import { TestimonialMarquee } from "../../app/components/TestimonialMarquee";
+import { VenueMarquee } from "../../app/components/VenueMarquee";
 import { WorkshopTopics } from "../../app/components/WorkshopTopics";
 import { lessons } from "../../lib/lessons";
 
-describe("Proof", () => {
-  it("shows where Harel consulted, taught and spoke, quotes, and his writing and code", () => {
-    render(<Proof />);
+describe("VenueMarquee", () => {
+  it("shows each venue's logo once to screen readers, under a heading", () => {
+    render(<VenueMarquee />);
 
-    // Each scrolling row has one list for screen readers; its looping copy is hidden.
-    expect(screen.getAllByRole("list")).toHaveLength(2);
+    // The looping copy is hidden, so only one list is exposed.
+    expect(screen.getAllByRole("list")).toHaveLength(1);
+    expect(screen.getByRole("heading", { name: "Consulted, taught and spoke at" })).toBeVisible();
 
     const venues = within(screen.getByRole("list", { name: "Consulted, taught and spoke at" }));
     for (const logo of [
@@ -22,26 +24,27 @@ describe("Proof", () => {
       expect(venues.getByRole("img", { name: logo })).toBeVisible();
     }
     expect(venues.getByText("Soft Skills podcast")).toBeVisible();
+  });
+});
 
-    const quotes = within(screen.getByRole("list", { name: "In their words" }));
+describe("TestimonialMarquee", () => {
+  it("shows word-for-word quotes, with Hebrew ones marked as Hebrew", () => {
+    render(<TestimonialMarquee title="From people who took it" />);
+
+    const quotes = within(screen.getByRole("list", { name: "From people who took it" }));
     expect(
       quotes.getByText(/working effectively with AI is a skill in its own right/i),
     ).toBeVisible();
     expect(quotes.getAllByText("Daniela Yashenko")[0]).toBeVisible();
     expect(quotes.getByText("Mordehay Motti Aronsohn")).toBeVisible();
     expect(quotes.getByText(/איך לפתח נכון עם AI/)).toHaveAttribute("lang", "he");
+  });
 
-    expect(screen.getByText(/I write about this on/)).toHaveTextContent(
-      "I write about this on DEV.to and share code on GitHub.",
-    );
-    expect(screen.getByRole("link", { name: /DEV\.to/ })).toHaveAttribute(
-      "href",
-      "https://dev.to/haco29/series/34035",
-    );
-    expect(screen.getByRole("link", { name: /GitHub/ })).toHaveAttribute(
-      "href",
-      "https://github.com/haco29",
-    );
+  it("can name the list without its own heading, when the section title says it", () => {
+    render(<TestimonialMarquee title="From people who took it" showTitle={false} />);
+
+    expect(screen.queryByRole("heading")).not.toBeInTheDocument();
+    expect(screen.getByRole("list", { name: "From people who took it" })).toBeVisible();
   });
 });
 

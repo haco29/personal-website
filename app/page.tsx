@@ -4,9 +4,8 @@ import Link from "next/link";
 
 import { Container } from "./components/Container";
 import { HeroBackdrop } from "./components/HeroBackdrop";
-import { Proof } from "./components/Proof";
 import { Section } from "./components/Section";
-import { WorkshopTopics } from "./components/WorkshopTopics";
+import { VenueMarquee } from "./components/VenueMarquee";
 import { card, primaryButton, secondaryButton, textLink } from "./components/styles";
 import { profile } from "../content/profile";
 import { services } from "../content/services";
@@ -78,20 +77,18 @@ export default function Home() {
                 <p className="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
                   {s.description}
                 </p>
+                {s.href ? (
+                  <Link href={s.href} className={`mt-4 inline-block text-sm ${textLink}`}>
+                    More about the workshop
+                  </Link>
+                ) : null}
               </li>
             ))}
           </ul>
         </Section>
 
-        <Section title="What the workshop covers" eyebrow="AI-Driven Development workshop">
-          <WorkshopTopics />
-          <Link href="/workshop" className={`mt-6 inline-block text-base ${textLink}`}>
-            More about the workshop
-          </Link>
-        </Section>
-
         <Section title="Who I've worked with">
-          <Proof />
+          <VenueMarquee />
         </Section>
 
         <Section title="About me" eyebrow="Background">
@@ -100,6 +97,27 @@ export default function Home() {
               By day I&apos;m {profile.role}, where I lead front-end architecture and AI-driven
               developer experience, and train engineers to use AI coding tools well. Separately, I
               run my own practice, AIDD, teaching developers and teams to build with AI.
+            </p>
+            <p className="mt-4 max-w-3xl text-base leading-7 text-zinc-600 dark:text-zinc-400">
+              I write about this on{" "}
+              <a
+                href={profile.devto}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={textLink}
+              >
+                DEV.to
+              </a>{" "}
+              and share code on{" "}
+              <a
+                href={profile.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={textLink}
+              >
+                GitHub
+              </a>
+              .
             </p>
             <Link href="/about" className={`mt-4 inline-block text-base ${textLink}`}>
               More about me
