@@ -51,8 +51,6 @@ export type Venue = {
   logo?: { src: string; width: number; height: number };
   /** Show the name beside the logo, for a logo that isn't the venue's own (a platform icon). */
   showName?: boolean;
-  /** Where the logo links to. */
-  href?: string;
 };
 
 /** Places Harel has consulted for, taught or spoken at. */
@@ -97,6 +95,5 @@ export const venues: readonly Venue[] = [
     note: "Guest: soft skills when working with AI",
     logo: { src: "/logos/spotify.svg", width: 24, height: 24 },
     showName: true,
-    href: "https://open.spotify.com/show/60mlCVFCg55t8YM1LMG83L",
   },
 ];

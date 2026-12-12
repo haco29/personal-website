@@ -2,7 +2,7 @@ import { useId, type ReactNode } from "react";
 
 /**
  * A titled row that scrolls in a loop. A hidden copy follows the list, so the loop has no
- * gap, and screen readers read each item once. It pauses on hover or focus, and for reduced
+ * gap, and screen readers read each item once. It pauses on hover, and for reduced
  * motion it stands still and scrolls by hand.
  */
 export function Marquee({
@@ -51,7 +51,7 @@ export function Marquee({
       <div className="group overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)] motion-reduce:overflow-x-auto">
         <div
           style={{ animationDuration: duration }}
-          className="animate-marquee flex w-max group-focus-within:[animation-play-state:paused] group-hover:[animation-play-state:paused] motion-reduce:animate-none"
+          className="animate-marquee flex w-max group-hover:[animation-play-state:paused] motion-reduce:animate-none"
         >
           {list(false)}
           {list(true)}

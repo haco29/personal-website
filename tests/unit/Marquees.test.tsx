@@ -24,10 +24,9 @@ describe("VenueMarquee", () => {
     ]) {
       expect(venues.getByRole("img", { name: logo })).toBeVisible();
     }
-    expect(venues.getByRole("link", { name: "Soft Skills podcast" })).toHaveAttribute(
-      "href",
-      "https://open.spotify.com/show/60mlCVFCg55t8YM1LMG83L",
-    );
+    expect(venues.getByText("Soft Skills podcast")).toBeVisible();
+    // Nothing in the moving row takes focus, so focus can't land off-screen.
+    expect(venues.queryByRole("link")).not.toBeInTheDocument();
   });
 });
 

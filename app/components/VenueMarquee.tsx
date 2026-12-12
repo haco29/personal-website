@@ -47,13 +47,7 @@ export function VenueMarquee() {
       gap="gap-14 pe-14"
       items={venues.map((v) => ({
         key: v.name,
-        node: v.href ? (
-          <a href={v.href} target="_blank" rel="noopener noreferrer" className="block">
-            <VenueLogo v={v} />
-          </a>
-        ) : (
-          <VenueLogo v={v} />
-        ),
+        node: <VenueLogo v={v} />,
       }))}
     />
   );
