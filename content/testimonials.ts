@@ -1,4 +1,4 @@
-// Only real quotes, word for word, from people's own LinkedIn posts.
+// Only real quotes, word for word, from what people wrote publicly (posts, reviews, messages they agreed to share).
 // Students, companies Harel spoke at and customers all go here.
 
 export type Testimonial = {

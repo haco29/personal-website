@@ -47,7 +47,7 @@ export function TestimonialMarquee() {
         id={headingId}
         className="mb-4 text-lg font-semibold tracking-tight text-zinc-950 dark:text-zinc-50"
       >
-        What people wrote on LinkedIn
+        In their words
       </h3>
       <div className="group overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)] motion-reduce:overflow-x-auto">
         <div className="animate-marquee flex w-max group-focus-within:[animation-play-state:paused] group-hover:[animation-play-state:paused] motion-reduce:animate-none">

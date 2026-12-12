@@ -4,10 +4,10 @@ import { WorkshopTopics } from "../../app/components/WorkshopTopics";
 import { lessons } from "../../lib/lessons";
 
 describe("Proof", () => {
-  it("shows LinkedIn quotes, where Harel taught and spoke, and his writing and code", () => {
+  it("shows quotes, where Harel taught and spoke, and his writing and code", () => {
     render(<Proof />);
 
-    const quotes = within(screen.getByRole("list", { name: "What people wrote on LinkedIn" }));
+    const quotes = within(screen.getByRole("list", { name: "In their words" }));
     expect(
       quotes.getByText(/working effectively with AI is a skill in its own right/i),
     ).toBeVisible();
