@@ -34,12 +34,36 @@ export const services: readonly Service[] = [
 export type Venue = {
   name: string;
   note: string;
+  /** Logo under public/logos, drawn in one color so it fits light and dark mode. */
+  logo?: { src: string; width: number; height: number };
 };
 
-/** Places Harel has taught or spoken, as listed on his LinkedIn profile. */
+/** Places Harel has taught or spoken, as listed in his LinkedIn posts. */
 export const venues: readonly Venue[] = [
-  { name: "HIT, FUTURE center", note: "Lecturer, AI-Driven Development workshop" },
-  { name: "Wix", note: "Talk: AI-Driven Development and the Red Queen code review pattern" },
-  { name: "TAG Video Systems", note: "Talk: from vibe coding to AI-driven development" },
+  {
+    name: "HIT, FUTURE center",
+    note: "Lecturer, AI-Driven Development workshop",
+    logo: { src: "/logos/hit.svg", width: 179, height: 70 },
+  },
+  {
+    name: "Wix",
+    note: "Talk: AI-Driven Development and the Red Queen code review pattern",
+    logo: { src: "/logos/wix.svg", width: 166, height: 64 },
+  },
+  {
+    name: "Tikal",
+    note: "Talk: AI-Driven Development and the Red Queen code review pattern",
+    logo: { src: "/logos/tikal.svg", width: 256, height: 85 },
+  },
+  {
+    name: "TAG Video Systems",
+    note: "Talk: from vibe coding to AI-driven development",
+    logo: { src: "/logos/tag-video-systems.svg", width: 190, height: 113 },
+  },
+  {
+    name: "Radiant Research Labs",
+    note: "Talk: AI-Driven Development",
+    logo: { src: "/logos/radiant.png", width: 209, height: 42 },
+  },
   { name: "Soft Skills podcast", note: "Guest: soft skills when working with AI" },
 ];

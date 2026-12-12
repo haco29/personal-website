@@ -4,17 +4,26 @@ import { WorkshopTopics } from "../../app/components/WorkshopTopics";
 import { lessons } from "../../lib/lessons";
 
 describe("Proof", () => {
-  it("shows student quotes, where Harel taught and spoke, and his writing and code", () => {
+  it("shows LinkedIn quotes, where Harel taught and spoke, and his writing and code", () => {
     render(<Proof />);
 
+    const quotes = within(screen.getByRole("list", { name: "What people wrote on LinkedIn" }));
     expect(
-      screen.getByText(/working effectively with AI is a skill in its own right/i),
+      quotes.getByText(/working effectively with AI is a skill in its own right/i),
     ).toBeVisible();
-    expect(screen.getByText(/Daniela Yashenko/)).toBeVisible();
-    expect(screen.getByText(/Mordehay Motti Aronsohn/)).toBeVisible();
+    expect(quotes.getAllByText("Daniela Yashenko")[0]).toBeVisible();
+    expect(quotes.getByText("Mordehay Motti Aronsohn")).toBeVisible();
+    expect(quotes.getByText(/איך לפתח נכון עם AI/)).toHaveAttribute("lang", "he");
 
     const venues = within(screen.getByRole("list", { name: "Taught and spoke at" }));
-    for (const venue of ["HIT", "Wix", "TAG Video Systems", "Soft Skills podcast"]) {
+    for (const venue of [
+      "HIT",
+      "Wix",
+      "Tikal",
+      "TAG Video Systems",
+      "Radiant Research Labs",
+      "Soft Skills podcast",
+    ]) {
       expect(venues.getByText(new RegExp(venue))).toBeVisible();
     }
 
