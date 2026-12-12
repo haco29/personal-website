@@ -17,13 +17,17 @@ describe("VenueMarquee", () => {
       "Cal",
       "HIT, FUTURE center",
       "Wix",
+      "Dynamic Yield",
       "Tikal",
       "TAG Video Systems",
       "Radiant Research Labs",
     ]) {
       expect(venues.getByRole("img", { name: logo })).toBeVisible();
     }
-    expect(venues.getByText("Soft Skills podcast")).toBeVisible();
+    expect(venues.getByRole("link", { name: "Soft Skills podcast" })).toHaveAttribute(
+      "href",
+      "https://open.spotify.com/show/60mlCVFCg55t8YM1LMG83L",
+    );
   });
 });
 

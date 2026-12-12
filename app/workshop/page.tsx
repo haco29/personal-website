@@ -5,6 +5,7 @@ import { Container } from "../components/Container";
 import { HeroBackdrop } from "../components/HeroBackdrop";
 import { Section } from "../components/Section";
 import { TestimonialMarquee } from "../components/TestimonialMarquee";
+import { VenueMarquee } from "../components/VenueMarquee";
 import { WorkshopTopics } from "../components/WorkshopTopics";
 import { card, primaryButton } from "../components/styles";
 
@@ -47,6 +48,8 @@ export default function WorkshopPage() {
       </div>
 
       <Container>
+        <VenueMarquee />
+
         <Section title="What we cover" eyebrow="Topics">
           <WorkshopTopics />
         </Section>

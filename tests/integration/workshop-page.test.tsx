@@ -7,7 +7,7 @@ import WorkshopPage from "../../app/workshop/page";
 import { lessons } from "../../lib/lessons";
 
 describe("Workshop page (integration)", () => {
-  it("presents one offer with its topics, quotes and the contact form", () => {
+  it("presents one offer with the logos, its topics, quotes and the contact form", () => {
     render(<WorkshopPage />);
 
     expect(
@@ -16,10 +16,7 @@ describe("Workshop page (integration)", () => {
     expect(screen.getByText(/tailored to your team/i)).toBeVisible();
     expect(screen.getByText(lessons[0].title)).toBeVisible();
     expect(screen.getByRole("list", { name: "From people who took it" })).toBeVisible();
-    // The logos are on the home page only.
-    expect(
-      screen.queryByRole("list", { name: "Consulted, taught and spoke at" }),
-    ).not.toBeInTheDocument();
+    expect(screen.getByRole("list", { name: "Consulted, taught and spoke at" })).toBeVisible();
     expect(screen.getByRole("button", { name: "Send" })).toBeVisible();
     expect(screen.getByRole("link", { name: /talk to me/i })).toHaveAttribute("href", "#contact");
   });
