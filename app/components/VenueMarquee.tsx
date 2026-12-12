@@ -3,7 +3,7 @@ import Image from "next/image";
 import { venues } from "../../content/services";
 import { Marquee } from "./Marquee";
 
-/** The venues' logos as a scrolling strip. The About page lists them with notes instead. */
+/** The venues' logos as a scrolling strip. Their notes go to the chatbot's system prompt. */
 export function VenueMarquee() {
   return (
     <Marquee

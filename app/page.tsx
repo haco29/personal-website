@@ -90,7 +90,7 @@ export default function Home() {
           </Link>
         </Section>
 
-        <Section title="Who I've worked with" eyebrow="Track record">
+        <Section title="Who I've worked with">
           <Proof />
         </Section>
 
