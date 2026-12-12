@@ -33,7 +33,7 @@ describe("Home page (integration)", () => {
     expect(sections).toEqual([
       "How I can help",
       "What the workshop covers",
-      "Taught and trusted",
+      "Who I've worked with",
       "About me",
       "Let's talk about your team",
     ]);

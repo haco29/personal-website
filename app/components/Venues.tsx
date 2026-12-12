@@ -13,7 +13,7 @@ export function Venues() {
         id={headingId}
         className="text-lg font-semibold tracking-tight text-zinc-950 dark:text-zinc-50"
       >
-        Taught and spoke at
+        Consulted, taught and spoke at
       </h3>
       <ul aria-labelledby={headingId} className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {venues.map((v) => (

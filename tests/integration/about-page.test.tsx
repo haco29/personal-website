@@ -16,7 +16,7 @@ describe("About page (integration)", () => {
     const sections = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
     expect(sections[0]).toBe("Teaching and speaking");
 
-    const venues = within(screen.getByRole("list", { name: "Taught and spoke at" }));
+    const venues = within(screen.getByRole("list", { name: "Consulted, taught and spoke at" }));
     expect(venues.getByText(/HIT/)).toBeVisible();
   });
 });

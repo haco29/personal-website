@@ -1,12 +1,12 @@
 import { profile } from "../../content/profile";
 import { textLink } from "./styles";
 import { TestimonialMarquee } from "./TestimonialMarquee";
-import { Venues } from "./Venues";
+import { VenueMarquee } from "./VenueMarquee";
 
 export function Proof() {
   return (
-    <div className="grid gap-6">
-      <Venues />
+    <div className="grid gap-10">
+      <VenueMarquee />
 
       <TestimonialMarquee />
 

@@ -1,26 +1,24 @@
+import { moreWorkshopTopics } from "../../content/services";
 import { lessons } from "../../lib/lessons";
 import { card } from "./styles";
 
-// The workshop's lessons as a public outline. The decks themselves stay behind sign-in.
+const topics = [...lessons.map((lesson) => lesson.title), ...moreWorkshopTopics];
+
+// The workshop's topics as a public outline, titles only. The decks stay behind sign-in.
 export function WorkshopTopics() {
   return (
-    <ol className="grid gap-4 sm:grid-cols-2">
-      {lessons.map((lesson) => (
-        <li key={lesson.file} className={`flex items-start gap-4 ${card}`}>
+    <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {topics.map((title, i) => (
+        <li key={title} className={`flex items-center gap-4 ${card} py-4`}>
           <span
             aria-hidden="true"
             className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-sm font-semibold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300"
           >
-            {lesson.number}
+            {i + 1}
           </span>
-          <div>
-            <h3 className="text-lg font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
-              {lesson.title}
-            </h3>
-            <p className="mt-1 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
-              {lesson.summary}
-            </p>
-          </div>
+          <h3 className="text-base font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
+            {title}
+          </h3>
         </li>
       ))}
     </ol>

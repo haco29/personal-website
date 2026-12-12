@@ -51,7 +51,7 @@ export default function WorkshopPage() {
           <WorkshopTopics />
         </Section>
 
-        <Section title="From people who took it" eyebrow="Proof">
+        <Section title="Who I've worked with" eyebrow="Track record">
           <Proof />
         </Section>
 

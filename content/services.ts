@@ -3,6 +3,16 @@
 /** Google Calendar booking page. Empty hides the "Book a call" button. */
 export const bookingUrl = "";
 
+/**
+ * Workshop topics shown after the lessons in the public outline. Their decks aren't in the
+ * lessons area yet; when one moves into `lessons`, take it off this list.
+ */
+export const moreWorkshopTopics: readonly string[] = [
+  "Never vibe-code auth",
+  "Give your site an MCP server",
+  "Give your app a memory",
+];
+
 export type Service = {
   name: string;
   description: string;
@@ -38,8 +48,13 @@ export type Venue = {
   logo?: { src: string; width: number; height: number };
 };
 
-/** Places Harel has taught or spoken, as listed in his LinkedIn posts. */
+/** Places Harel has consulted for, taught or spoken at. */
 export const venues: readonly Venue[] = [
+  {
+    name: "Cal",
+    note: "Client: AI-driven development consulting for R&D",
+    logo: { src: "/logos/cal.png", width: 320, height: 160 },
+  },
   {
     name: "HIT, FUTURE center",
     note: "Lecturer, AI-Driven Development workshop",

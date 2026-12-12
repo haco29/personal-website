@@ -1,8 +1,8 @@
 import Image from "next/image";
-import { useId } from "react";
 
 import { venues } from "../../content/services";
 import { testimonials, type Testimonial } from "../../content/testimonials";
+import { Marquee } from "./Marquee";
 import { card } from "./styles";
 
 function QuoteCard({ t }: { t: Testimonial }) {
@@ -36,37 +36,11 @@ function QuoteCard({ t }: { t: Testimonial }) {
   );
 }
 
-/** Quotes that scroll in a loop. A hidden copy follows the list, so the loop has no gap. */
 export function TestimonialMarquee() {
-  const headingId = useId();
-
   return (
-    // min-w-0: without it the grid cell grows to the scrolling row's full width.
-    <div className="min-w-0">
-      <h3
-        id={headingId}
-        className="mb-4 text-lg font-semibold tracking-tight text-zinc-950 dark:text-zinc-50"
-      >
-        In their words
-      </h3>
-      <div className="group overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)] motion-reduce:overflow-x-auto">
-        <div className="animate-marquee flex w-max group-focus-within:[animation-play-state:paused] group-hover:[animation-play-state:paused] motion-reduce:animate-none">
-          <ul aria-labelledby={headingId} className="flex gap-4 pe-4">
-            {testimonials.map((t) => (
-              <li key={t.quote}>
-                <QuoteCard t={t} />
-              </li>
-            ))}
-          </ul>
-          <ul aria-hidden="true" inert className="flex gap-4 pe-4 motion-reduce:hidden">
-            {testimonials.map((t) => (
-              <li key={t.quote}>
-                <QuoteCard t={t} />
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </div>
+    <Marquee
+      title="In their words"
+      items={testimonials.map((t) => ({ key: t.quote, node: <QuoteCard t={t} /> }))}
+    />
   );
 }

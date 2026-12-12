@@ -4,8 +4,24 @@ import { WorkshopTopics } from "../../app/components/WorkshopTopics";
 import { lessons } from "../../lib/lessons";
 
 describe("Proof", () => {
-  it("shows quotes, where Harel taught and spoke, and his writing and code", () => {
+  it("shows where Harel consulted, taught and spoke, quotes, and his writing and code", () => {
     render(<Proof />);
+
+    // Each scrolling row has one list for screen readers; its looping copy is hidden.
+    expect(screen.getAllByRole("list")).toHaveLength(2);
+
+    const venues = within(screen.getByRole("list", { name: "Consulted, taught and spoke at" }));
+    for (const logo of [
+      "Cal",
+      "HIT, FUTURE center",
+      "Wix",
+      "Tikal",
+      "TAG Video Systems",
+      "Radiant Research Labs",
+    ]) {
+      expect(venues.getByRole("img", { name: logo })).toBeVisible();
+    }
+    expect(venues.getByText("Soft Skills podcast")).toBeVisible();
 
     const quotes = within(screen.getByRole("list", { name: "In their words" }));
     expect(
@@ -14,18 +30,6 @@ describe("Proof", () => {
     expect(quotes.getAllByText("Daniela Yashenko")[0]).toBeVisible();
     expect(quotes.getByText("Mordehay Motti Aronsohn")).toBeVisible();
     expect(quotes.getByText(/איך לפתח נכון עם AI/)).toHaveAttribute("lang", "he");
-
-    const venues = within(screen.getByRole("list", { name: "Taught and spoke at" }));
-    for (const venue of [
-      "HIT",
-      "Wix",
-      "Tikal",
-      "TAG Video Systems",
-      "Radiant Research Labs",
-      "Soft Skills podcast",
-    ]) {
-      expect(venues.getByText(new RegExp(venue))).toBeVisible();
-    }
 
     expect(screen.getByText(/I write about this on/)).toHaveTextContent(
       "I write about this on DEV.to and share code on GitHub.",
@@ -42,13 +46,19 @@ describe("Proof", () => {
 });
 
 describe("WorkshopTopics", () => {
-  it("lists every lesson's title and summary without linking to the decks", () => {
+  it("lists every lesson and the other topics by title, without linking to the decks", () => {
     render(<WorkshopTopics />);
 
-    for (const lesson of lessons) {
-      expect(screen.getByText(lesson.title)).toBeVisible();
-      expect(screen.getByText(lesson.summary)).toBeVisible();
-    }
+    const titles = within(screen.getByRole("list"))
+      .getAllByRole("heading")
+      .map((h) => h.textContent);
+    expect(titles).toEqual([
+      ...lessons.map((lesson) => lesson.title),
+      "Never vibe-code auth",
+      "Give your site an MCP server",
+      "Give your app a memory",
+    ]);
+    expect(screen.queryByText(lessons[0].summary)).not.toBeInTheDocument();
     expect(screen.queryByRole("link")).not.toBeInTheDocument();
   });
 });

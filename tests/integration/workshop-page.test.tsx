@@ -15,7 +15,7 @@ describe("Workshop page (integration)", () => {
     ).toBeVisible();
     expect(screen.getByText(/tailored to your team/i)).toBeVisible();
     expect(screen.getByText(lessons[0].title)).toBeVisible();
-    expect(screen.getByRole("list", { name: "Taught and spoke at" })).toBeVisible();
+    expect(screen.getByRole("list", { name: "Consulted, taught and spoke at" })).toBeVisible();
     expect(screen.getByRole("button", { name: "Send" })).toBeVisible();
     expect(screen.getByRole("link", { name: /talk to me/i })).toHaveAttribute("href", "#contact");
   });
