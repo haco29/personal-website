@@ -52,7 +52,7 @@ export function buildSystemPrompt(): string {
   sections.push(
     "If asked about prices, don't quote any; suggest getting in touch through the contact page.",
   );
-  sections.push("Taught and spoke at:");
+  sections.push("Consulted, taught and spoke at:");
   venues.forEach((venue) => {
     sections.push(`- ${venue.name}: ${venue.note}`);
   });

@@ -3,8 +3,9 @@ import type { Metadata } from "next";
 import { ContactForm } from "../components/ContactForm";
 import { Container } from "../components/Container";
 import { HeroBackdrop } from "../components/HeroBackdrop";
-import { Proof } from "../components/Proof";
 import { Section } from "../components/Section";
+import { TestimonialMarquee } from "../components/TestimonialMarquee";
+import { VenueMarquee } from "../components/VenueMarquee";
 import { WorkshopTopics } from "../components/WorkshopTopics";
 import { card, primaryButton } from "../components/styles";
 
@@ -47,12 +48,14 @@ export default function WorkshopPage() {
       </div>
 
       <Container>
+        <VenueMarquee />
+
         <Section title="What we cover" eyebrow="Topics">
           <WorkshopTopics />
         </Section>
 
-        <Section title="From people who took it" eyebrow="Proof">
-          <Proof />
+        <Section title="From people who took it">
+          <TestimonialMarquee title="From people who took it" showTitle={false} />
         </Section>
 
         <Section title="Bring the workshop to your team" eyebrow="Contact" id="contact">
